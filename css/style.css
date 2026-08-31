@@ -279,3 +279,12 @@ footer.foot { color: var(--ink-soft); font-size: 13px; text-align: center; margi
   .topic-grid { grid-template-columns: 1fr; }
   h1 { font-size: 25px; }
 }
+
+/* Figures / diagrams */
+.figure { margin: 1.6rem 0; text-align: center; }
+.figure img { max-width: 100%; height: auto; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: .4rem; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+.figure figcaption { font-size: .85rem; color: #6b7280; margin-top: .55rem; line-height: 1.5; }
+.figure .cap-zh { color:#374151; }
+.img-grid { display:grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.4rem 0; }
+.img-grid .figure { margin: 0; }
+@media (max-width: 640px) { .img-grid { grid-template-columns: 1fr; } }

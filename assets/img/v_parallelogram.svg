@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="320" viewBox="0 0 420 320" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="14" text-anchor="middle">
+<line x1="40.0" y1="280.0" x2="40.0" y2="40.0" stroke="#eef0f3" stroke-width="1"/>
+<line x1="82.5" y1="280.0" x2="82.5" y2="40.0" stroke="#eef0f3" stroke-width="1"/>
+<line x1="125.0" y1="280.0" x2="125.0" y2="40.0" stroke="#eef0f3" stroke-width="1"/>
+<line x1="167.5" y1="280.0" x2="167.5" y2="40.0" stroke="#eef0f3" stroke-width="1"/>
+<line x1="210.0" y1="280.0" x2="210.0" y2="40.0" stroke="#eef0f3" stroke-width="1"/>
+<line x1="252.5" y1="280.0" x2="252.5" y2="40.0" stroke="#eef0f3" stroke-width="1"/>
+<line x1="295.0" y1="280.0" x2="295.0" y2="40.0" stroke="#eef0f3" stroke-width="1"/>
+<line x1="337.5" y1="280.0" x2="337.5" y2="40.0" stroke="#eef0f3" stroke-width="1"/>
+<line x1="380.0" y1="280.0" x2="380.0" y2="40.0" stroke="#eef0f3" stroke-width="1"/>
+<line x1="40.0" y1="280.0" x2="380.0" y2="280.0" stroke="#eef0f3" stroke-width="1"/>
+<line x1="40.0" y1="245.7" x2="380.0" y2="245.7" stroke="#eef0f3" stroke-width="1"/>
+<line x1="40.0" y1="211.4" x2="380.0" y2="211.4" stroke="#eef0f3" stroke-width="1"/>
+<line x1="40.0" y1="177.1" x2="380.0" y2="177.1" stroke="#eef0f3" stroke-width="1"/>
+<line x1="40.0" y1="142.9" x2="380.0" y2="142.9" stroke="#eef0f3" stroke-width="1"/>
+<line x1="40.0" y1="108.6" x2="380.0" y2="108.6" stroke="#eef0f3" stroke-width="1"/>
+<line x1="40.0" y1="74.3" x2="380.0" y2="74.3" stroke="#eef0f3" stroke-width="1"/>
+<line x1="40.0" y1="40.0" x2="380.0" y2="40.0" stroke="#eef0f3" stroke-width="1"/>
+<line x1="40.0" y1="280.0" x2="380.0" y2="280.0" stroke="#9aa3af" stroke-width="1.4"/>
+<line x1="82.5" y1="280.0" x2="82.5" y2="40.0" stroke="#9aa3af" stroke-width="1.4"/>
+<polygon points="380.0,280.0 371.0,275.0 371.0,285.0" fill="#9aa3af"/>
+<polygon points="82.5,40.0 77.5,49.0 87.5,49.0" fill="#9aa3af"/>
+<line x1="82.5" y1="245.7" x2="210.0" y2="211.4" stroke="#2563eb" stroke-width="3"/>
+<polygon points="210.0,211.4 203.2,217.3 201.2,209.8" fill="#2563eb"/>
+<line x1="82.5" y1="245.7" x2="167.5" y2="108.6" stroke="#16a34a" stroke-width="3"/>
+<polygon points="167.5,108.6 166.5,117.5 159.9,113.4" fill="#16a34a"/>
+<line x1="210.0" y1="211.4" x2="295.0" y2="108.6" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="167.5" y1="108.6" x2="295.0" y2="108.6" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="82.5" y1="245.7" x2="295.0" y2="108.6" stroke="#dc2626" stroke-width="3"/>
+<polygon points="295.0,108.6 290.3,116.2 286.1,109.7" fill="#dc2626"/>
+<text x="133.5" y="256.0" font-size="14" fill="#1d4ed8" text-anchor="middle">a</text>
+<text x="57.0" y="156.6" font-size="14" fill="#15803d" text-anchor="middle">b</text>
+<text x="210.0" y="101.7" font-size="14" fill="#b91c1c" text-anchor="middle">a + b</text>
+<text x="20.0" y="16.0" font-size="12" fill="#374151" text-anchor="start">平行四边形法则：两向量为邻边</text>
+</svg>

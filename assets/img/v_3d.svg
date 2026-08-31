@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="340" viewBox="0 0 420 340" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="14" text-anchor="middle">
+<line x1="60" y1="300" x2="300" y2="300" stroke="#9aa3af" stroke-width="1.6"/>
+<line x1="60" y1="300" x2="120" y2="90" stroke="#9aa3af" stroke-width="1.6"/>
+<line x1="60" y1="300" x2="60" y2="70" stroke="#9aa3af" stroke-width="1.6"/>
+<line x1="60" y1="300" x2="150.0" y2="190.0" stroke="#2563eb" stroke-width="3"/>
+<polygon points="150.0,190.0 141.0,194.0 147.0,201.0" fill="#2563eb"/>
+<text x="294" y="318" font-size="14" fill="#374151" text-anchor="middle">x</text>
+<text x="102" y="94" font-size="14" fill="#374151" text-anchor="middle">y</text>
+<text x="46" y="64" font-size="14" fill="#374151" text-anchor="middle">z</text>
+<text x="158" y="190" font-size="14" fill="#1d4ed8">a = (3,2,4)</text>
+<text x="20" y="20" font-size="12" fill="#374151" text-anchor="start">3D 中向量用三个分量表示</text>
+</svg>

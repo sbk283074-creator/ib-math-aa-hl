@@ -178,6 +178,45 @@
         </ul>
       </div>
 
+      
+      <section class="deep">
+      <h2 id="visual">📊 图解深挖 · 三角与单位圆</h2>
+
+      <h3>单位圆(unit circle)：sin、cos 的几何来源</h3>
+      <figure class="figure">
+  <img src="assets/img/g_unitcircle.svg" alt="单位圆上任意点 P 的坐标就是 (cos θ, sin θ)；红线是斜边，绿线是两分量">
+  <figcaption><span class="cap-zh">单位圆上任意点 P 的坐标就是 (cos θ, sin θ)；红线是斜边，绿线是两分量</span></figcaption>
+</figure>
+
+      <p>半径为 1 的圆上，角 $\theta$ 终边与圆的交点坐标恰好是 $(\cos\theta,\ \sin\theta)$。
+      于是 $\tan\theta=\dfrac{\sin\theta}{\cos\theta}=\dfrac{y}{x}$。
+      这把“抽象的三角函数”变成了“看得见的坐标”，记忆诱导公式(shift identities)全靠它。</p>
+
+      <h3>正弦波与余弦波</h3>
+      <figure class="figure">
+  <img src="assets/img/g_sincos.svg" alt="sin x（蓝）与 cos x（红）都是周期 2π 的波形，cos 比 sin 左移 π/2">
+  <figcaption><span class="cap-zh">sin x（蓝）与 cos x（红）都是周期 2π 的波形，cos 比 sin 左移 π/2</span></figcaption>
+</figure>
+
+      <p>$\sin x$ 与 $\cos x$ 周期都是 $2\pi$；振幅(amplitude)是波峰高度。
+      弧度(radian)定义：$\pi\text{ rad}=180^\circ$，求导公式 $\frac{d}{dx}\sin x=\cos x$ 只在弧度下成立。</p>
+
+      <h3>正弦定理与余弦定理</h3>
+      <figure class="figure">
+  <img src="assets/img/g_triangle.svg" alt="三角形中，边 a 对角 A，边 b 对角 B，边 c 对角 C">
+  <figcaption><span class="cap-zh">三角形中，边 a 对角 A，边 b 对角 B，边 c 对角 C</span></figcaption>
+</figure>
+
+      <div class="callout"><span class="label">公式</span>
+      正弦定理：$\dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}$（知两角一边用）。<br>
+      余弦定理：$c^2=a^2+b^2-2ab\cos C$（知两边夹角，或三边求角用）。</div>
+      <p><b>例（余弦定理）：</b>已知 $a=5,b=7,C=60^\circ$，则
+      $c^2=25+49-2\cdot5\cdot7\cdot\frac12=74-35=39$，故 $c=\sqrt{39}\approx6.24$。</p>
+      <div class="callout warn"><span class="label">易错</span>
+      正弦定理遇到“两边及一边的对角(SSA)”可能<strong>两解(ambiguous)</strong>：算出的 $\sin$ 值对应两个互补角，
+      要检查第二个角是否也能构成三角形，别漏解也别多解。</div>
+      </section>
+
       <div class="pager">
         <a href="functions.html"><span class="dir">← 上一站</span>② 函数(function)</a>
         <a class="next" href="vectors.html"><span class="dir">下一站（重点）→</span>③ 向量(vector)（3D 深度）</a>

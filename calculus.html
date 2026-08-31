@@ -462,6 +462,98 @@
         </ul>
       </div>
 
+      
+      <section class="deep">
+      <h2 id="visual">📊 图解深挖 · 把微积分画出来</h2>
+
+      <h3>1. 极限(limit)：看趋势，不要求该点有定义</h3>
+      <figure class="figure">
+  <img src="assets/img/c_limit.svg" alt="x 从两边逼近 2，f(x) 逼近 1；即使 x=2 处没定义（空心圈），极限仍可存在">
+  <figcaption><span class="cap-zh">x 从两边逼近 2，f(x) 逼近 1；即使 x=2 处没定义（空心圈），极限仍可存在</span></figcaption>
+</figure>
+
+      <p>$\displaystyle\lim_{x\to c}f(x)=L$ 的意思是：<b>只要 x 足够靠近 c（但不等于 c），f(x) 就任意靠近 L</b>。</p>
+      <p><b>例（消零因子）：</b>$\displaystyle\lim_{x\to2}\frac{x^2-4}{x-2}
+      =\lim_{x\to2}\frac{(x-2)(x+2)}{x-2}=\lim_{x\to2}(x+2)=4$。
+      这里 $x=2$ 时分母为 0 无定义，但极限是 4——因为极限看的是“趋近”，不是“等于”。</p>
+      <div class="callout warn"><span class="label">易错</span>
+      直接代入得到 $\frac00$ 不代表极限不存在，要先<strong>约分/因式分解/有理化</strong>再求。</div>
+
+      <h3>2. 导数(derivative)：割线变切线的极限</h3>
+      <div class="img-grid">
+      <figure class="figure">
+  <img src="assets/img/c_tangent.svg" alt="两点越靠近，割线越贴近曲线；极限位置就是切线">
+  <figcaption><span class="cap-zh">两点越靠近，割线越贴近曲线；极限位置就是切线</span></figcaption>
+</figure>
+<figure class="figure">
+  <img src="assets/img/c_slope.svg" alt="切线斜率 = Δy/Δx 当 Δx→0，即导数 f′(x)">
+  <figcaption><span class="cap-zh">切线斜率 = Δy/Δx 当 Δx→0，即导数 f′(x)</span></figcaption>
+</figure>
+
+      </div>
+      <p>从第一原理(first principles)：
+      $\displaystyle f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}$。</p>
+      <p><b>例：用第一原理求 $f(x)=x^2$ 的导数。</b></p>
+      <div class="steps">
+        <div class="step"><b>写差分：</b>$\dfrac{(x+h)^2-x^2}{h}$</div>
+        <div class="step"><b>展开：</b>$\dfrac{x^2+2xh+h^2-x^2}{h}=\dfrac{2xh+h^2}{h}$</div>
+        <div class="step"><b>约分：</b>$\dfrac{h(2x+h)}{h}=2x+h$</div>
+        <div class="step"><b>取极限：</b>$\lim_{h\to0}(2x+h)=2x$。所以 $f'(x)=2x$。</div>
+      </div>
+
+      <h3>3. f 与 f′：斜率函数告诉你增减</h3>
+      <figure class="figure">
+  <img src="assets/img/c_ffp.svg" alt="蓝：原函数 f(x)=x²−1；红：导数 f′(x)=2x（每一点的切线斜率）">
+  <figcaption><span class="cap-zh">蓝：原函数 f(x)=x²−1；红：导数 f′(x)=2x（每一点的切线斜率）</span></figcaption>
+</figure>
+
+      <ul>
+        <li>$f'(x)&gt;0$ → 函数<strong>递增(increasing)</strong>；</li>
+        <li>$f'(x)&lt;0$ → 函数<strong>递减(decreasing)</strong>；</li>
+        <li>$f'(x)=0$ → <strong>驻点(stationary point)</strong>，可能是极大/极小/拐点。</li>
+      </ul>
+      <p><b>二阶导 $f''(x)$ 看凹凸：</b>$f''&gt;0$ 凹向上(concave up，像碗)，$f''&lt;0$ 凹向下。</p>
+      <figure class="figure">
+  <img src="assets/img/c_concavity.svg" alt="切线位于曲线下方的区域：凹向上，对应 f″&gt;0">
+  <figcaption><span class="cap-zh">切线位于曲线下方的区域：凹向上，对应 f″&gt;0</span></figcaption>
+</figure>
+
+
+      <h3>4. 积分(integral) = 曲线下的面积</h3>
+      <figure class="figure">
+  <img src="assets/img/c_riemann.svg" alt="把面积切成很多细矩形，矩形越细越多，总和越接近真实面积 → 定积分">
+  <figcaption><span class="cap-zh">把面积切成很多细矩形，矩形越细越多，总和越接近真实面积 → 定积分</span></figcaption>
+</figure>
+
+      <p>定积分 $\displaystyle\int_a^b f(x)\,dx$ 在几何上就是 <b>x 轴之上、曲线之下的净面积</b>。
+      微积分基本定理(Fundamental Theorem)：若 $F'=f$，则 $\int_a^b f(x)dx=F(b)-F(a)$。
+      也就是说，<strong>积分是求导的逆运算</strong>。</p>
+      <p><b>例：</b>$\int_0^2 (2x)\,dx=\big[x^2\big]_0^2=4-0=4$。验证：上图红线的梯形面积 $(0+4)\times2/2=4$，一致。</p>
+
+      <h3>5. 相关变化率(related rates)与麦克劳林(Maclaurin)</h3>
+      <div class="img-grid">
+      <figure class="figure">
+  <img src="assets/img/c_related.svg" alt="气球膨胀：半径 r 变，体积 V 也随之变，用链式法则连起来">
+  <figcaption><span class="cap-zh">气球膨胀：半径 r 变，体积 V 也随之变，用链式法则连起来</span></figcaption>
+</figure>
+<figure class="figure">
+  <img src="assets/img/c_maclaurin.svg" alt="红线是 sin x 的麦克劳林前两项 x−x³/6，在 0 附近贴合蓝线">
+  <figcaption><span class="cap-zh">红线是 sin x 的麦克劳林前两项 x−x³/6，在 0 附近贴合蓝线</span></figcaption>
+</figure>
+
+      </div>
+      <p><b>相关变化率：</b>已知 $V=\frac43\pi r^3$，两边对时间 $t$ 求导得
+      $\dfrac{dV}{dt}=4\pi r^2\dfrac{dr}{dt}$ —— 这就是<strong>链式法则(chain rule)</strong>在物理里的样子：
+      体积的变率 = (面积项) × 半径的变率。</p>
+      <p><b>麦克劳林级数：</b>把函数在 $x=0$ 附近展开成多项式：
+      $f(x)=f(0)+f'(0)x+\dfrac{f''(0)}{2!}x^2+\dfrac{f^{(3)}(0)}{3!}x^3+\cdots$。
+      <br><b>例：</b>对 $\sin x$：$f(0)=0,\ f'(0)=1,\ f''(0)=0,\ f^{(3)}(0)=-1$，得
+      $\sin x\approx x-\dfrac{x^3}{6}$（上图红线），在 0 附近非常准。</p>
+      <div class="callout exam"><span class="label">考察点</span>
+      微分题高频：① 第一原理求导；② 链式法则/乘积法则套用；③ 用二阶导判极大极小；
+      ④ 定积分求面积或解微分方程；⑤ 麦克劳林展开前三项。每一步都要写清“对谁求导”。</div>
+      </section>
+
       <div class="pager">
         <a href="sp.html"><span class="dir">← 上一站</span>④ 统计与概率(probability)</a>
         <a class="next" href="index.html"><span class="dir">回到 →</span>🏠 总览</a>

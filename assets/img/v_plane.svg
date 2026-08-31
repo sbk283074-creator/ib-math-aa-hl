@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="340" viewBox="0 0 420 340" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="14" text-anchor="middle">
+<polygon points="83.33333333333334,224.44444444444446 233.33333333333334,234.44444444444446 213.33333333333334,134.44444444444446 63.33333333333334,124.44444444444446" fill="#dbeafe" opacity="0.7" stroke="#93c5fd" stroke-width="1.5"/>
+<line x1="153.3" y1="184.4" x2="153.3" y2="94.4" stroke="#dc2626" stroke-width="3"/>
+<polygon points="153.3,94.4 147.3,104.4 159.3,104.4" fill="#dc2626"/>
+<circle cx="153.3" cy="184.4" r="4" fill="#111"/>
+<text x="163.3" y="104.4" font-size="14" fill="#b91c1c">法向量 n</text>
+<text x="20" y="20" font-size="12" fill="#374151" text-anchor="start">平面：法向量 n 垂直平面内每一条线</text>
+</svg>

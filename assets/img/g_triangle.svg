@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="320" viewBox="0 0 420 320" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="14" text-anchor="middle">
+<polygon points="90,250 340,250 200,90" fill="#f0f9ff" stroke="#2563eb" stroke-width="2"/>
+<text x="215.0" y="270" font-size="14" fill="#374151" text-anchor="middle">边 c</text>
+<text x="282.0" y="170.0" font-size="14" fill="#374151" text-anchor="middle">边 a</text>
+<text x="129.0" y="170.0" font-size="14" fill="#374151" text-anchor="middle">边 b</text>
+<text x="216.0" y="80.0" font-size="13" fill="#b91c1c">角 C</text>
+<text x="210" y="290" font-size="12" fill="#374151" text-anchor="middle">余弦定理：c² = a²+b²−2ab·cos C</text>
+</svg>

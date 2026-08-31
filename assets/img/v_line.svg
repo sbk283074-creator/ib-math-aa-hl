@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="320" viewBox="0 0 420 320" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="14" text-anchor="middle">
+<line x1="40.0" y1="280.0" x2="40.0" y2="40.0" stroke="#eef0f3" stroke-width="1"/>
+<line x1="77.8" y1="280.0" x2="77.8" y2="40.0" stroke="#eef0f3" stroke-width="1"/>
+<line x1="115.6" y1="280.0" x2="115.6" y2="40.0" stroke="#eef0f3" stroke-width="1"/>
+<line x1="153.3" y1="280.0" x2="153.3" y2="40.0" stroke="#eef0f3" stroke-width="1"/>
+<line x1="191.1" y1="280.0" x2="191.1" y2="40.0" stroke="#eef0f3" stroke-width="1"/>
+<line x1="228.9" y1="280.0" x2="228.9" y2="40.0" stroke="#eef0f3" stroke-width="1"/>
+<line x1="266.7" y1="280.0" x2="266.7" y2="40.0" stroke="#eef0f3" stroke-width="1"/>
+<line x1="304.4" y1="280.0" x2="304.4" y2="40.0" stroke="#eef0f3" stroke-width="1"/>
+<line x1="342.2" y1="280.0" x2="342.2" y2="40.0" stroke="#eef0f3" stroke-width="1"/>
+<line x1="380.0" y1="280.0" x2="380.0" y2="40.0" stroke="#eef0f3" stroke-width="1"/>
+<line x1="40.0" y1="280.0" x2="380.0" y2="280.0" stroke="#eef0f3" stroke-width="1"/>
+<line x1="40.0" y1="245.7" x2="380.0" y2="245.7" stroke="#eef0f3" stroke-width="1"/>
+<line x1="40.0" y1="211.4" x2="380.0" y2="211.4" stroke="#eef0f3" stroke-width="1"/>
+<line x1="40.0" y1="177.1" x2="380.0" y2="177.1" stroke="#eef0f3" stroke-width="1"/>
+<line x1="40.0" y1="142.9" x2="380.0" y2="142.9" stroke="#eef0f3" stroke-width="1"/>
+<line x1="40.0" y1="108.6" x2="380.0" y2="108.6" stroke="#eef0f3" stroke-width="1"/>
+<line x1="40.0" y1="74.3" x2="380.0" y2="74.3" stroke="#eef0f3" stroke-width="1"/>
+<line x1="40.0" y1="40.0" x2="380.0" y2="40.0" stroke="#eef0f3" stroke-width="1"/>
+<line x1="40.0" y1="280.0" x2="380.0" y2="280.0" stroke="#9aa3af" stroke-width="1.4"/>
+<line x1="77.8" y1="280.0" x2="77.8" y2="40.0" stroke="#9aa3af" stroke-width="1.4"/>
+<polygon points="380.0,280.0 371.0,275.0 371.0,285.0" fill="#9aa3af"/>
+<polygon points="77.8,40.0 72.8,49.0 82.8,49.0" fill="#9aa3af"/>
+<circle cx="115.6" cy="177.1" r="4" fill="#111"/>
+<line x1="115.6" y1="177.1" x2="266.7" y2="108.6" stroke="#16a34a" stroke-width="2.5"/>
+<polygon points="266.7,108.6 260.9,115.5 257.7,108.4" fill="#16a34a"/>
+<line x1="40.0" y1="228.6" x2="342.2" y2="91.4" stroke="#2563eb" stroke-width="2.5"/>
+<circle cx="115.6" cy="177.1" r="4" fill="#111"/>
+<text x="92.9" y="166.9" font-size="13" fill="#111" text-anchor="middle">点 A</text>
+<text x="213.8" y="142.9" font-size="13" fill="#15803d" text-anchor="middle">方向 d</text>
+<text x="206.2" y="105.1" font-size="14" fill="#1d4ed8" text-anchor="middle">r = a + t d</text>
+<text x="20.0" y="16.0" font-size="12" fill="#374151" text-anchor="start">直线 = 一个定点 + 任意倍数的方向向量</text>
+</svg>

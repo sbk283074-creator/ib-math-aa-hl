@@ -270,6 +270,39 @@
         </ul>
       </div>
 
+      
+      <section class="deep">
+      <h2 id="visual">📊 图解深挖 · 数与代数的关键图</h2>
+
+      <h3>复数(complex number)与复平面(Argand diagram)</h3>
+      <figure class="figure">
+  <img src="assets/img/n_complex.svg" alt="复平面：横轴实部、纵轴虚部；复数 3+2i 就是点 (3,2)">
+  <figcaption><span class="cap-zh">复平面：横轴实部、纵轴虚部；复数 3+2i 就是点 (3,2)</span></figcaption>
+</figure>
+
+      <p>复数 $z=a+bi$ 可以画在平面上：横轴是实部(real part) $a$，纵轴是虚部(imaginary part) $b$。
+      <strong>模长(modulus)</strong> $|z|=\sqrt{a^2+b^2}$，<strong>辐角(argument)</strong> $\theta=\arctan(b/a)$。</p>
+      <p><b>例：</b>$z=3+2i$，模长 $|z|=\sqrt{13}$，辐角 $\theta\approx33.7^\circ$。
+      共轭(conjugate) $\bar z=3-2i$。<b>棣莫弗定理(De Moivre)</b>：
+      $[r(\cos\theta+i\sin\theta)]^n=r^n(\cos n\theta+i\sin n\theta)$，用来算高次幂极方便。</p>
+
+      <h3>二项式定理(binomial theorem)与杨辉三角</h3>
+      <figure class="figure">
+  <img src="assets/img/n_binomial.svg" alt="杨辉三角第 n 行就是 (a+b)ⁿ 的展开系数">
+  <figcaption><span class="cap-zh">杨辉三角第 n 行就是 (a+b)ⁿ 的展开系数</span></figcaption>
+</figure>
+
+      <p>$(a+b)^n=\displaystyle\sum_{r=0}^{n}\binom{n}{r}a^{n-r}b^r$，
+      其中系数 $\binom{n}{r}=\dfrac{n!}{r!(n-r)!}$ 正好是杨辉三角第 $n$ 行的数。</p>
+      <p><b>例：</b>$(a+b)^4=a^4+4a^3b+6a^2b^2+4ab^3+b^4$（系数 1,4,6,4,1 来自第 4 行）。</p>
+      <div class="callout"><span class="label">推导</span>
+      等比数列求和 $S_n=a+ar+\cdots+ar^{n-1}=a\dfrac{1-r^n}{1-r}\ (r\neq1)$：
+      用 $S_n-rS_n$ 错位相减，中间项全部抵消，只剩首尾，故得该式。</div>
+      <div class="callout exam"><span class="label">考察点</span>
+      数学归纳法(proof by induction)是 HL 必考：① 证 $n=1$ 成立（基例）；② 假设 $n=k$ 成立，
+      推出 $n=k+1$ 也成立；③ 结论对所有正整数成立。两步缺一不可。</div>
+      </section>
+
       <div class="pager">
         <a href="index.html"><span class="dir">← 回到</span>🏠 总览</a>
         <a class="next" href="functions.html"><span class="dir">下一站 →</span>② 函数(function)</a>

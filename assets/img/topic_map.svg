@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="300" viewBox="0 0 420 300" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="14" text-anchor="middle">
+<rect x="35" y="52" width="110" height="36" rx="10" fill="#dbeafe" stroke="#94a3b8"/>
+<text x="90" y="75" font-size="13" fill="#1f2937" text-anchor="middle">① 数与代数</text>
+<rect x="155" y="52" width="110" height="36" rx="10" fill="#dcfce7" stroke="#94a3b8"/>
+<text x="210" y="75" font-size="13" fill="#1f2937" text-anchor="middle">② 函数</text>
+<rect x="275" y="52" width="110" height="36" rx="10" fill="#fef9c3" stroke="#94a3b8"/>
+<text x="330" y="75" font-size="13" fill="#1f2937" text-anchor="middle">③ 几何/向量</text>
+<rect x="155" y="162" width="110" height="36" rx="10" fill="#fae8ff" stroke="#94a3b8"/>
+<text x="210" y="185" font-size="13" fill="#1f2937" text-anchor="middle">④ 统计概率</text>
+<rect x="275" y="162" width="110" height="36" rx="10" fill="#ffe4e6" stroke="#94a3b8"/>
+<text x="330" y="185" font-size="13" fill="#1f2937" text-anchor="middle">⑤ 微积分</text>
+<line x1="90" y1="88" x2="330" y2="162" stroke="#cbd5e1" stroke-width="1.5" marker-end=""/>
+<line x1="210" y1="88" x2="330" y2="162" stroke="#cbd5e1" stroke-width="1.5" marker-end=""/>
+<line x1="330" y1="88" x2="330" y2="162" stroke="#cbd5e1" stroke-width="1.5" marker-end=""/>
+<text x="210" y="260" font-size="12" fill="#374151" text-anchor="middle">①②③ 是 ⑤ 微积分的基础；④ 相对独立</text>
+</svg>

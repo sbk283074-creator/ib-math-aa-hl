@@ -211,6 +211,41 @@
         </ul>
       </div>
 
+      
+      <section class="deep">
+      <h2 id="visual">📊 图解深挖 · 统计与概率</h2>
+
+      <h3>正态分布(normal distribution)与标准化(standardization)</h3>
+      <figure class="figure">
+  <img src="assets/img/s_normal.svg" alt="钟形曲线关于均值 μ 对称；标准化 Z=(X−μ)/σ 后查表求概率">
+  <figcaption><span class="cap-zh">钟形曲线关于均值 μ 对称；标准化 Z=(X−μ)/σ 后查表求概率</span></figcaption>
+</figure>
+
+      <p>若 $X\sim N(\mu,\sigma^2)$，把它变成标准正态 $Z=\dfrac{X-\mu}{\sigma}\sim N(0,1)$，
+      再查表得概率。这一“平移+缩放”把所有正态分布统一到同一张表。</p>
+      <p><b>例：</b>$X\sim N(70,3^2)$，求 $P(X&lt;76)$。
+      $Z=\dfrac{76-70}{3}=2$，查表 $P(Z&lt;2)\approx0.9772$。</p>
+
+      <h3>回归(regression)与相关(correlation)</h3>
+      <figure class="figure">
+  <img src="assets/img/s_regression.svg" alt="散点 + 最小二乘拟合直线：用一条直线概括整体上升/下降的趋势">
+  <figcaption><span class="cap-zh">散点 + 最小二乘拟合直线：用一条直线概括整体上升/下降的趋势</span></figcaption>
+</figure>
+
+      <p>回归线 $y=a+bx$ 中，$b=r\dfrac{s_y}{s_x}$（$r$ 是相关系数(correlation coefficient)，
+      $|r|$ 越接近 1 线性关系越强）。$r&gt;0$ 正相关，$r&lt;0$ 负相关。</p>
+
+      <h3>假设检验(hypothesis testing)四步</h3>
+      <div class="steps">
+        <div class="step"><b>立假设：</b>零假设(null hypothesis) $H_0:\mu=\mu_0$；备择 $H_1:\mu\neq\mu_0$（或 &lt;/&gt;）。</div>
+        <div class="step"><b>算检验量：</b>如 $z=\dfrac{\bar x-\mu_0}{\sigma/\sqrt n}$，或 t 统计量。</div>
+        <div class="step"><b>比临界 / 看 p 值：</b>若 $|z|&gt;z_{crit}$ 或 p-value &lt; 显著水平 $\alpha$，则拒绝 $H_0$。</div>
+        <div class="step"><b>下结论：</b>用上下文语言写“有足够证据认为……”。</div>
+      </div>
+      <div class="callout warn"><span class="label">易错</span>
+      p-value 小 ≠ 效应大，只代表“碰巧发生的概率小”；且<strong>不拒绝 $H_0$ 不等于证明 $H_0$ 成立</strong>。</div>
+      </section>
+
       <div class="pager">
         <a href="vectors.html"><span class="dir">← 上一站</span>③ 向量(vector)（3D 深度）</a>
         <a class="next" href="calculus.html"><span class="dir">下一站（重点）→</span>⑤ 微积分(calculus)（深度）</a>

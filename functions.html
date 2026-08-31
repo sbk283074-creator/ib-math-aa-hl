@@ -238,6 +238,38 @@
         </ul>
       </div>
 
+      
+      <section class="deep">
+      <h2 id="visual">📊 图解深挖 · 函数变换与定义域</h2>
+
+      <h3>图像变换(transformation)：看顶点怎么动</h3>
+      <figure class="figure">
+  <img src="assets/img/f_transform.svg" alt="y=(x−2)²+1 由 y=x² 右移 2、上移 1 得到，顶点 (0,0)→(2,1)">
+  <figcaption><span class="cap-zh">y=(x−2)²+1 由 y=x² 右移 2、上移 1 得到，顶点 (0,0)→(2,1)</span></figcaption>
+</figure>
+
+      <p>对 $y=f(x)$：</p>
+      <ul>
+        <li>$f(x-a)$：图像<strong>向右移</strong> $a$（注意是减号右移）；</li>
+        <li>$f(x)+b$：图像<strong>向上移</strong> $b$；</li>
+        <li>$f(kx)$：横向压缩为 $1/k$ 倍；</li>
+        <li>$-f(x)$：关于 x 轴<strong>翻转</strong>。</li>
+      </ul>
+      <h3>定义域(domain)与值域(range)</h3>
+      <figure class="figure">
+  <img src="assets/img/f_domain.svg" alt="y=√(x+2) 要求根号内≥0，故定义域 x≥−2（蓝色区域）">
+  <figcaption><span class="cap-zh">y=√(x+2) 要求根号内≥0，故定义域 x≥−2（蓝色区域）</span></figcaption>
+</figure>
+
+      <p>定义域是“能代进去的 x 的范围”。常见限制：<b>分母≠0</b>、<b>根号内≥0</b>、<b>对数真数&gt;0</b>。</p>
+      <p><b>例：</b>$f(x)=\sqrt{x+2}$，需 $x+2\ge0\Rightarrow x\ge-2$，定义域 $[-2,\infty)$。</p>
+      <div class="callout"><span class="label">反函数(inverse)</span>
+      求反函数三步：① 把 $y=f(x)$ 中的 $x,y$ 互换；② 解出新的 $y$；③ 标注定义域 = 原函数值域。
+      前提：原函数必须是一一对应(one-to-one)，否则先限制定义域。</div>
+      <div class="callout warn"><span class="label">易错</span>
+      $(f\circ g)(x)=f(g(x))$ 是“先 g 后 f”，顺序写反是常见扣分项；复合函数定义域要同时满足 g 与 f 的限制。</div>
+      </section>
+
       <div class="pager">
         <a href="na.html"><span class="dir">← 上一站</span>① 数与代数</a>
         <a class="next" href="gt.html"><span class="dir">下一站 →</span>③ 几何与三角(trigonometric)（2D）</a>
