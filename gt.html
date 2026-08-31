@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>几何与三角(trigonometric)（2D）· IB 数学 AA HL</title>
+<link rel="stylesheet" href="css/style.css">
+<script>
+  window.MathJax = { tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] } };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">IB 数学 · AA HL 学习站<small>零基础起步 · 一步步讲清楚</small></div>
+    <nav>
+      <div class="group-title">开始</div>
+      <a href="index.html">🏠 总览与学习路线</a>
+      <div class="group-title">五大主题</div>
+      <a href="na.html">① 数与代数</a>
+      <a href="functions.html">② 函数(function)</a>
+      <a href="gt.html">③ 几何与三角(trigonometric)（2D）</a>
+      <a href="vectors.html">③ 向量(vector)（3D 深度）<span class="tag">重点</span></a>
+      <a href="sp.html">④ 统计与概率(probability)</a>
+      <a href="calculus.html">⑤ 微积分(calculus)（深度）<span class="tag">重点</span></a>
+      <div class="group-title">本页目录</div>
+      <a href="#dist">1. 距离(distance)与中点(midpoint)</a>
+      <a href="#soh">2. 直角三角形(right triangle)</a>
+      <a href="#rules">3. 正弦(sine)/余弦定理(cosine rule)</a>
+      <a href="#rad">4. 弧度(radian)</a>
+      <a href="#unit">5. 单位圆(unit circle)</a>
+      <a href="#ident">6. 恒等式(identity)</a>
+    </nav>
+  </aside>
+  <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+  <div class="main">
+    <div class="topbar">
+      <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+      <strong>几何与三角(trigonometric)（2D）</strong>
+    </div>
+
+    <div class="content">
+      <div class="breadcrumb"><a href="index.html">首页</a> / ③ 几何与三角(trigonometric)（2D）</div>
+      <h1>几何与三角(trigonometric)（2D）Geometry &amp; Trigonometry</h1>
+      <p class="subtitle">Topic 3（SL 部分）。单位圆(unit circle)和弧度(radian)是 3D 向量(vector)的前置，请务必过关再去看向量(vector)页。</p>
+
+      <h2 id="dist">1. 距离(distance)与中点(midpoint)</h2>
+      <div class="eq">$AB=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2} \quad\text{（勾股定理的直线版）}$</div>
+      <div class="eq">$\text{中点}=\left(\frac{x_1+x_2}{2},\frac{y_1+y_2}{2}\right)$</div>
+
+      <h2 id="soh">2. 直角三角形(right triangle)三兄弟（SOHCAH TOA）</h2>
+      <div class="callout intuition">
+        <span class="label">直觉</span>
+        在直角三角形(right triangle)里，边长比例只取决于角度，不取决于大小。$30^\circ$ 的斜坡，无论长短，对边/斜边永远一样。
+        这就是三角(trigonometric)比的本质：<strong>角度 → 边长比例</strong>。
+      </div>
+      <div class="eq">$\sin\theta=\frac{\text{对边}}{\text{斜边}},\quad \cos\theta=\frac{\text{邻边}}{\text{斜边}},\quad \tan\theta=\frac{\text{对边}}{\text{邻边}}$</div>
+      <p>记忆口诀：<b>SOH CAH TOA</b>（<u>S</u>in=<u>O</u>pp/<u>H</u>yp，<u>C</u>os=<u>A</u>dj/<u>H</u>yp，<u>T</u>an=<u>O</u>pp/<u>A</u>dj）。</p>
+
+      <h2 id="rules">3. 正弦定理(sine rule)与余弦定理(cosine rule)（任意三角形(triangle)）</h2>
+      <div class="callout intuition">
+        <span class="label">何时用哪个</span>
+        <b>正弦定理(sine rule)</b>：已知「角+对边」配对时用（AAS、SSA）。<b>余弦定理(cosine rule)</b>：已知两边夹一角（SAS）或三边（SSS）时用，是勾股定理的推广。
+      </div>
+      <div class="eq">$\frac{a}{\sin A}=\frac{b}{\sin B}=\frac{c}{\sin C} \quad\text{（正弦定理）}$</div>
+      <div class="eq">$c^2=a^2+b^2-2ab\cos C \quad\text{（余弦定理；C 为 a,b 夹角）}$</div>
+      <div class="eq">$\text{面积}=\frac12 ab\sin C$</div>
+
+      <div class="example">
+        <div class="ex-head">例题 1 — 余弦定理(cosine rule)求边</div>
+        <div class="ex-body">
+          <div class="q">三角形(triangle)两边 $a=5,b=7$，夹角(angle) $C=60^\circ$，求 c。</div>
+          <details class="solution"><summary>显示分步解答</summary><div class="sol-body">
+            <ol class="steps">
+              <li><b>套余弦定理(cosine rule)</b>：$c^2=5^2+7^2-2\cdot5\cdot7\cos60^\circ$。</li>
+              <li><b>算</b>：$=25+49-70\times0.5=74-35=39$。</li>
+              <li><b>开方</b>：$c=\sqrt{39}\approx6.24$。</li>
+            </ol>
+          </div></details>
+        </div>
+      </div>
+
+      <h2 id="rad">4. 弧度(radian)（Radians）</h2>
+      <div class="callout intuition">
+        <span class="label">直觉</span>
+        角度不一定非用「度」。弧度(radian)用「弧长(arc length)/半径」来量角：圆心角对应的弧长(arc length)正好等于半径时，这个角就是 <b>1 弧度(radian)（rad）</b>。
+        整圆周长 $2\pi r$，对应 $2\pi$ 弧度(radian) = $360^\circ$。所以弧度(radian)是更「自然」的单位，微积分(calculus)里必须用弧度(radian)。
+      </div>
+      <div class="eq">$360^\circ=2\pi\ \text{rad},\quad 180^\circ=\pi\ \text{rad},\quad \theta_{\text{rad}}=\theta_{\text{deg}}\cdot\frac{\pi}{180}$</div>
+      <p>弧长(arc length)与扇形(sector)面积(area)（用弧度(radian)才简洁）：</p>
+      <div class="eq">$s=r\theta,\quad A=\frac12 r^2\theta$</div>
+
+      <h2 id="unit">5. 单位圆(unit circle)（Unit circle）</h2>
+      <div class="callout intuition">
+        <span class="label">直觉</span>
+        画一个半径为 1 的圆，圆心在原点。圆上任意点坐标就是 $(\cos\theta,\sin\theta)$——
+        因为邻边/斜边 = $\cos\theta$、对边/斜边 = $\sin\theta$，而斜边（半径）=1。于是三角(trigonometric)函数(function)变成了「圆上的点」。
+      </div>
+      <div class="eq">$x=\cos\theta,\quad y=\sin\theta,\quad \text{且}\ \cos^2\theta+\sin^2\theta=1$</div>
+      <p><b>ASTC 符号记忆</b>：从第一象限(quadrant)逆时针，All（全正）→ Sin（正）→ Tan（正）→ Cos（正），帮你快速判断某角三角(trigonometric)函数(function)正负。</p>
+
+      <h2 id="ident">6. 三角(trigonometric)恒等式(identity)（HL 必背）</h2>
+      <table class="tbl">
+        <tr><th>类别</th><th>公式</th></tr>
+        <tr><td>毕达哥拉斯</td><td>$1+\tan^2\theta=\sec^2\theta,\quad 1+\cot^2\theta=\csc^2\theta$</td></tr>
+        <tr><td>和差角(compound-angle)</td><td>$\sin(A\pm B)=\sin A\cos B\pm\cos A\sin B$</td></tr>
+        <tr><td>和差角(compound-angle)</td><td>$\cos(A\pm B)=\cos A\cos B\mp\sin A\sin B$</td></tr>
+        <tr><td>倍角(double-angle)</td><td>$\sin 2\theta=2\sin\theta\cos\theta,\quad \cos2\theta=\cos^2\theta-\sin^2\theta$</td></tr>
+      </table>
+      <div class="callout tip">
+        <span class="label">为什么有用</span>
+        解三角(trigonometric)方程、化简、以及微积分(calculus)里对 $\sin^2 x$ 积分(integral)时，倍角(double-angle)公式能把「平方」降成「一次」，从而可积。
+      </div>
+
+      <div class="example">
+        <div class="ex-head">例题 2 — 解三角(trigonometric)方程</div>
+        <div class="ex-body">
+          <div class="q">在 $0\le x\le 2\pi$ 内解 $\sin x = 1/2$。</div>
+          <details class="solution"><summary>显示分步解答</summary><div class="sol-body">
+            <ol class="steps">
+              <li><b>单位圆(unit circle)想</b>：sin 是第一、二象限(quadrant)为正；参考角(reference angle) $\arcsin(1/2)=30^\circ=\pi/6$。</li>
+              <li><b>两解</b>：$x=\pi/6$（第一象限(quadrant)）和 $x=\pi-\pi/6=5\pi/6$（第二象限(quadrant)）。</li>
+            </ol>
+            <p><b>答</b>：$x=\pi/6,\ 5\pi/6$。</p>
+          </div></details>
+        </div>
+      </div>
+
+<!-- DEEP-SUPPLEMENT -->
+      <div class="callout">
+        <span class="label">推导 · 正弦定理(sine rule)从面积来</span>
+        任意三角形(triangle)面积 $=\frac12 ab\sin C=\frac12 bc\sin A=\frac12 ca\sin B$。三者相等 ⇒ 同除以 $\frac12 abc$ 得 $\frac{\sin A}{a}=\frac{\sin B}{b}=\frac{\sin C}{c}$，即正弦定理(sine rule)。它用于「已知两角一边」或「两边及对角」求未知边/角。
+      </div>
+
+      <div class="callout">
+        <span class="label">推导 · 余弦定理(cosine rule)从勾股定理来</span>
+        在一般三角形(triangle)中，从一个顶点作高，把对边分成两段，对两段分别用勾股定理(Pythagoras)再消去高，可得 $c^2=a^2+b^2-2ab\cos C$。当 $C=90^\circ$ 时 $\cos C=0$，退化为勾股定理(Pythagoras)——所以余弦定理(cosine rule)是勾股定理(Pythagoras)的推广。
+      </div>
+
+      <div class="example">
+        <div class="ex-head">例题 · 正弦定理(sine rule)的「两解(ambiguous)」陷阱</div>
+        <div class="ex-body">
+          <div class="q">在 $\triangle ABC$ 中，$a=6,\ b=4,\ \angle A=30^\circ$，求 $\angle B$。</div>
+          <details class="solution"><summary>显示分步解答</summary><div class="sol-body">
+            <ol class="steps">
+              <li><b>正弦定理(sine rule)</b>：$\frac{\sin B}{b}=\frac{\sin A}{a}\Rightarrow \sin B=\frac{b\sin A}{a}=\frac{4\sin30^\circ}{6}=\frac{4\cdot0.5}{6}=\frac{1}{3}$。</li>
+              <li><b>反正弦(cosine)</b>：$B=\arcsin(1/3)\approx19.47^\circ$。</li>
+              <li><b>第二解</b>：因为 $\sin(180^\circ-B)=\sin B$，还可能有 $B'=180^\circ-19.47^\circ=160.53^\circ$。但要检查：$A+B'=30^\circ+160.53^\circ>180^\circ$，三角形(triangle)内角和超了 ⇒ 舍去。</li>
+            </ol>
+            <p><b>答</b>：本题只有一解 $B\approx19.47^\circ$。但若 $a$ 更小（如 $a=3$），第二解可能成立——这就是 SSA 的「两解(ambiguous)」情形，考官最爱挖。</p>
+          </div></details>
+        </div>
+      </div>
+
+      <div class="callout apply">
+        <span class="label">应用 · 测不可达的距离</span>
+        实地测量(Measurement)：要测河对岸塔高或山高，常在不同位置测两个仰角/夹角(angle)，构成三角形(triangle)，用正弦定理(sine rule)/余弦定理(cosine rule)算出未知边长。这是三角(trigonometric)最经典的应用。
+      </div>
+
+      <div class="callout exam">
+        <span class="label">考察点</span>
+        <ul>
+          <li>正弦定理(sine rule)：两边及其中一边的对角（SSA）→ 警惕「两解(ambiguous)」。</li>
+          <li>余弦定理(cosine rule)：已知三边，或两边夹角(angle)求第三边。</li>
+          <li>弧度(radian)与角度互化：$180^\circ=\pi\ \text{rad}$；弧长 $=r\theta$、扇形面积 $=\frac12r^2\theta$（$\theta$ 必须用弧度(radian)）。</li>
+          <li>HL 恒等式(identity)：和差角、二倍角、辅助角 $a\sin x+b\cos x=R\sin(x+\alpha)$ 必背。</li>
+        </ul>
+      </div>
+
+      <div class="callout warn">
+        <span class="label">易错点</span>
+        <ul>
+          <li>弧长/扇形面积公式里的 $\theta$ 是弧度(radian)，用角度会算错数量级。</li>
+          <li>SSA 情况要先判断有几解，再决定保留几个。</li>
+          <li>单位圆(unit circle)上三角(trigonometric)符号：按象限记（ASTC），别凭感觉。</li>
+        </ul>
+      </div>
+
+      <div class="pager">
+        <a href="functions.html"><span class="dir">← 上一站</span>② 函数(function)</a>
+        <a class="next" href="vectors.html"><span class="dir">下一站（重点）→</span>③ 向量(vector)（3D 深度）</a>
+      </div>
+
+      <footer class="foot">几何与三角(trigonometric)（2D）· IBDP 数学 AA HL Topic 3（SL）。单位圆(unit circle)与弧度(radian)是向量(vector)前置。</footer>
+    </div>
+  </div>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>

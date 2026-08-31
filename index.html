@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB 数学 AA HL 学习站 · 零基础起步</title>
+<link rel="stylesheet" href="css/style.css">
+<script>
+  window.MathJax = { tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] } };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">IB 数学 · AA HL 学习站<small>零基础起步 · 一步步讲清楚</small></div>
+    <nav>
+      <div class="group-title">开始</div>
+      <a href="index.html">🏠 总览与学习路线</a>
+      <div class="group-title">五大主题</div>
+      <a href="na.html">① 数与代数</a>
+      <a href="functions.html">② 函数(function)</a>
+      <a href="gt.html">③ 几何与三角(trigonometric)（2D）</a>
+      <a href="vectors.html">③ 向量(vector)（3D 深度）<span class="tag">重点</span></a>
+      <a href="sp.html">④ 统计与概率(probability)</a>
+      <a href="calculus.html">⑤ 微积分(calculus)（深度）<span class="tag">重点</span></a>
+      <div class="group-title">工具</div>
+      <a href="#how">💡 怎么用这个站</a>
+      <a href="#mindset">🧠 学习心态</a>
+    </nav>
+  </aside>
+  <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+  <div class="main">
+    <div class="topbar">
+      <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+      <strong>IB 数学 AA HL 学习站</strong>
+    </div>
+
+    <div class="content">
+      <div class="breadcrumb"><a href="index.html">首页</a> / 总览</div>
+      <h1>从零开始，学懂 IB 数学 AA HL</h1>
+      <p class="lead">这个网站把 <b>IBDP 数学（分析与方法 · 高阶，AA HL）</b> 的全部内容拆开来讲。
+      不堆公式，而是从「为什么」讲起，每一步都写清楚。向量(vector)和微积分(calculus)篇幅最重、最细。</p>
+
+      <div class="callout">
+        <span class="label">先读这句</span>
+        如果你数学基础薄弱，<b>不要跳着看</b>。按下面的路线一章一章走，先建立直觉，再看公式——公式只是直觉的 shorthand（速记）。
+      </div>
+
+      <h2>IB 数学 AA HL 是什么</h2>
+      <p>IB 的「数学：分析与方法（Analysis and Approaches, 简称 AA）」是偏理论、偏证明、偏代数与微积分(calculus)的一条线；
+      <b>HL（Higher Level，高阶）</b>比 SL 多约 60% 的内容，额外包含复数(complex number)、3D 向量(vector)、进阶微积分(calculus)、级数(series)证明等。</p>
+      <p>考试分两张试卷（Paper 1 不用计算器、Paper 2 可用计算器）加一份 <b>IA（内部评测，数学小论文，占最终成绩 20%）</b>。
+      本站的任务是让你把课程知识真正学懂，IA 与刷题另需配合练习。</p>
+
+      <h2>五大主题地图</h2>
+      <p>AA HL 的知识分成 5 个主题（Topic）。下面给出每块的定位和你大概会在这里花多少时间。</p>
+      <div class="topic-grid">
+        <a class="topic-card" href="na.html">
+          <div class="num">TOPIC 1</div>
+          <h3>数与代数 Number &amp; Algebra</h3>
+          <p>数列(sequence)、级数(series)、对数(logarithm)指数(exponent)、二项式(binomial)、数学归纳法(mathematical induction)、复数(complex number)。是一切的算功基础。</p>
+          <span class="pill">SL + HL</span>
+        </a>
+        <a class="topic-card" href="functions.html">
+          <div class="num">TOPIC 2</div>
+          <h3>函数 Functions</h3>
+          <p>定义域(domain)/值域(range)、各类函数(function)家族、图像(graph)变换(transformation)、反函数(inverse function)、多项式(polynomial)与有理函数(rational function)。</p>
+          <span class="pill">SL + HL</span>
+        </a>
+        <a class="topic-card" href="gt.html">
+          <div class="num">TOPIC 3a</div>
+          <h3>几何与三角(trigonometric)（2D）</h3>
+          <p>正弦定理(sine rule)/余弦定理(cosine rule)、单位圆(unit circle)、弧度(radian)、三角(trigonometric)恒等式(identity)。为向量(vector)打底。</p>
+          <span class="pill">SL</span>
+        </a>
+        <a class="topic-card" href="vectors.html">
+          <div class="num">TOPIC 3b</div>
+          <h3>向量(vector)（3D 深度）</h3>
+          <p>点积(dot product)与几何意义、直线(line)/平面(plane)的向量方程(vector equation)、夹角(angle)与相交。HL 重头戏。</p>
+          <span class="pill">HL 重点</span>
+        </a>
+        <a class="topic-card" href="sp.html">
+          <div class="num">TOPIC 4</div>
+          <h3>统计与概率(probability)</h3>
+          <p>数据(data)描述、二项分布(binomial distribution)、正态分布(normal distribution)、假设检验(hypothesis testing)。与生活最贴近的一块。</p>
+          <span class="pill">SL + HL</span>
+        </a>
+        <a class="topic-card" href="calculus.html">
+          <div class="num">TOPIC 5</div>
+          <h3>微积分(calculus)（深度）</h3>
+          <p>极限(limit)、导数(derivative)（从定义出发）、积分(integral)、微分方程(differential equation)、麦克劳林(Maclaurin series)展开(expansion)。AA 的灵魂。</p>
+          <span class="pill">HL 重点</span>
+        </a>
+      </div>
+
+      <h2 id="path">建议的学习路线（零基础版）</h2>
+      <p>顺序很重要：后面的主题依赖前面的。下面是「从不会到会」的推荐顺序。</p>
+      <div class="path">
+        <div class="step-item"><b>第 0 步 · 心态与工具</b>：接受「先懂再算」。准备一本草稿本，看到推导就跟着算一遍。</div>
+        <div class="step-item"><b>第 1 步 · 数与代数</b>：先把指数(exponent)/对数(logarithm)、数列(sequence)玩熟。这是算功，后面处处用到。</div>
+        <div class="step-item"><b>第 2 步 · 函数(function)</b>：理解「输入 → 机器 → 输出」的图像(graph)语言，学会看图像(graph)。</div>
+        <div class="step-item"><b>第 3 步 · 2D 几何与三角(trigonometric)</b>：单位圆(unit circle)和弧度(radian)是向量(vector)的前置，务必过关。</div>
+        <div class="step-item"><b>第 4 步 · 向量(vector)（3D）</b>：最该慢下来的地方。用本站的大量图示与例题，逐节啃。</div>
+        <div class="step-item"><b>第 5 步 · 微积分(calculus)</b>：AA 的核心。从「导数(derivative)=瞬时变化率(rate of change)」的直觉开始，再学规则。</div>
+        <div class="step-item"><b>第 6 步 · 统计与概率(probability)</b>：相对独立(independent)，可随时穿插；最后系统学假设检验(hypothesis testing)。</div>
+      </div>
+
+      <h2 id="how">怎么用这个网站</h2>
+      <ul>
+        <li><b>蓝色 Callout（直觉）</b>：用生活比喻解释「这玩意到底是什么」。</li>
+        <li><b>编号 Steps 列表</b>：把推导拆成一步一步，跟着序号读，不要跳。</li>
+        <li><b>例题 Example + 「显示解答」</b>：先自己想，再点开看分步解答。直接看答案学不会。</li>
+        <li><b>公式块</b>：公式永远跟在「为什么」之后；如果还不懂，回到上一段。</li>
+      </ul>
+
+      <h2 id="mindset">给零基础的学习心态</h2>
+      <div class="callout intuition">
+        <span class="label">直觉优先</span>
+        数学不是背出来的。每个公式背后都有一个「它想解决什么问题」。比如导数(derivative)想解决「瞬时速度(velocity)」，积分(integral)想解决「曲线下的面积(area)」。
+        先抓住这个画面，公式就成了顺理成章的记号。
+      </div>
+      <div class="callout warn">
+        <span class="label">别怕卡住</span>
+        向量(vector)和微积分(calculus)刚上手觉得绕，是正常的。本站把每个难点拆到「一步只动一个概念」。卡住时回到上一个还能跟上的步骤，重算一遍。
+      </div>
+      <div class="callout tip">
+        <span class="label">主动计算</span>
+        看到例题，把手机/计算器放一边，用草稿纸自己推。能推出来的，才是你的。本站的解答只是用来对照。
+      </div>
+
+      <div class="pager">
+        <a class="next" href="na.html" style="text-align:right"><span class="dir">下一站 →</span>① 数与代数</a>
+      </div>
+
+      <footer class="foot">本学习站为 IBDP 数学 AA HL 课程知识梳理 · 内容供自学参考，考试请以官方大纲与学校教学为准。</footer>
+    </div>
+  </div>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>

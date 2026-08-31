@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>统计与概率(probability) · IB 数学 AA HL</title>
+<link rel="stylesheet" href="css/style.css">
+<script>
+  window.MathJax = { tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] } };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">IB 数学 · AA HL 学习站<small>零基础起步 · 一步步讲清楚</small></div>
+    <nav>
+      <div class="group-title">开始</div>
+      <a href="index.html">🏠 总览与学习路线</a>
+      <div class="group-title">五大主题</div>
+      <a href="na.html">① 数与代数</a>
+      <a href="functions.html">② 函数(function)</a>
+      <a href="gt.html">③ 几何与三角(trigonometric)（2D）</a>
+      <a href="vectors.html">③ 向量(vector)（3D 深度）<span class="tag">重点</span></a>
+      <a href="sp.html">④ 统计与概率(probability)</a>
+      <a href="calculus.html">⑤ 微积分(calculus)（深度）<span class="tag">重点</span></a>
+      <div class="group-title">本页目录</div>
+      <a href="#data">1. 数据(data)描述</a>
+      <a href="#reg">2. 相关(correlation)与回归(regression)</a>
+      <a href="#prob">3. 概率(probability)</a>
+      <a href="#dist">4. 分布</a>
+      <a href="#normal">5. 正态分布(normal distribution)</a>
+      <a href="#test">6. 假设检验(HL)</a>
+    </nav>
+  </aside>
+  <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+  <div class="main">
+    <div class="topbar">
+      <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+      <strong>统计与概率(probability)</strong>
+    </div>
+
+    <div class="content">
+      <div class="breadcrumb"><a href="index.html">首页</a> / ④ 统计与概率(probability)</div>
+      <h1>统计与概率 Statistics &amp; Probability</h1>
+      <p class="subtitle">Topic 4。和生活最贴近的一块：从「数据(data)怎么描述」到「不确定事件怎么算」，再到「如何做科学检验」。</p>
+
+      <h2 id="data">1. 描述数据(data)</h2>
+      <div class="callout intuition">
+        <span class="label">直觉</span>
+        拿到一堆数，先问两件事：<b>集中在哪</b>（集中趋势）和<b>散得多开</b>（离散程度）。就像描述一群人：平均身高多少、大家高矮差多少。
+      </div>
+      <h3>集中趋势</h3>
+      <table class="tbl">
+        <tr><th>量</th><th>含义</th><th>何时用</th></tr>
+        <tr><td>均值 Mean $\bar{x}$</td><td>所有数加起来÷个数</td><td>数据(data)对称、无极端值</td></tr>
+        <tr><td>中位数 Median</td><td>排序后中间的那个</td><td>有极端值（收入等）</td></tr>
+        <tr><td>众数 Mode</td><td>出现最多的数</td><td>类别数据(data)</td></tr>
+      </table>
+      <h3>离散程度</h3>
+      <div class="eq">$\text{方差 }\sigma^2=\frac{\sum(x_i-\bar{x})^2}{n},\quad \text{标准差 }\sigma=\sqrt{\sigma^2}$</div>
+      <p>标准差(standard deviation)大 = 数据(data)分散；小 = 抱团。IB 里常用「标准差(standard deviation)」而非方差(variance)，因为单位一致。</p>
+      <div class="callout tip">
+        <span class="label">IQR（四分位距(interquartile range (IQR))）</span>
+        $IQR=Q_3-Q_1$，描述「中间 50% 数据(data)的跨度」，不受极端值影响，用来画箱线图(box plot)、找异常值(outlier)（&lt;Q₁−1.5IQR 或 &gt;Q₃+1.5IQR）。
+      </div>
+
+      <h2 id="reg">2. 相关(correlation)与回归(regression)</h2>
+      <div class="callout intuition">
+        <span class="label">直觉</span>
+        相关系数 r 衡量「两个变量一起变」的程度：r=+1 完美同升同降，r=−1 完美反向，r=0 没线性(linear)关系。
+        注意：<b>相关(correlation) ≠ 因果</b>——冰淇淋销量和溺水人数正相关(correlation)，但真相是「天热」同时推高两者。
+      </div>
+      <div class="eq">$-1\le r\le 1,\quad r=\frac{\sum(x_i-\bar{x})(y_i-\bar{y})}{\sqrt{\sum(x_i-\bar{x})^2}\sqrt{\sum(y_i-\bar{y})^2}}$</div>
+      <p>回归直线(regression line)（最小二乘(least squares)）用来「用一个变量预测另一个」：$y = a + bx$，其中 b 是斜率(slope)（回归(regression)系数），a 是截距。</p>
+
+      <h2 id="prob">3. 概率(probability)</h2>
+      <div class="callout intuition">
+        <span class="label">直觉</span>
+        概率(probability) = 「某件事发生的可能性」，$0$（绝不发生）到 $1$（必然发生）。掷公平骰子得 6 的概率(probability)是 $1/6$。
+      </div>
+      <div class="eq">$P(A\cup B)=P(A)+P(B)-P(A\cap B)$</div>
+      <div class="eq">$P(A\mid B)=\frac{P(A\cap B)}{P(B)} \quad\text{（在 B 发生的前提下 A 的概率）}$</div>
+      <p><b>独立(independent)</b>：$P(A\cap B)=P(A)P(B)$，即一个发生不影响另一个。检验独立(independent)就看 $P(A|B)$ 是否等于 $P(A)$。</p>
+      <div class="callout tip">
+        <span class="label">工具</span>
+        用<b>韦恩图</b>看集合交并，用<b>树状图</b>算多步事件（尤其条件概率(conditional probability)）。HL 还会用到<b>贝叶斯(Bayes' theorem)定理</b>反推原因概率(probability)。
+      </div>
+
+      <h2 id="dist">4. 离散分布</h2>
+      <h3>二项分布 Binomial $X\sim B(n,p)$</h3>
+      <div class="callout intuition">
+        <span class="label">直觉</span>
+        n 次独立(independent)试验，每次成功概率 p，问「恰好成功 k 次」的概率(probability)。比如投篮 10 次命中率 0.7，问进 8 个的概率(probability)。
+      </div>
+      <div class="eq">$P(X=k)=\binom{n}{k}p^k(1-p)^{n-k},\quad E(X)=np,\quad Var(X)=np(1-p)$</div>
+
+      <h3>泊松分布 Poisson $X\sim Po(\lambda)$（HL）</h3>
+      <div class="callout intuition">
+        <span class="label">直觉</span>
+        描述「单位时间内稀有事件的发生次数」：每小时到店 3 个客人，问某小时来 5 个的概率(probability)。$\lambda$ 是平均发生率，且均值(mean)=方差(variance)=$\lambda$。
+      </div>
+      <div class="eq">$P(X=k)=\frac{e^{-\lambda}\lambda^k}{k!}$</div>
+
+      <h2 id="normal">5. 正态分布(normal distribution)（连续，核心）</h2>
+      <div class="callout intuition">
+        <span class="label">直觉</span>
+        自然界很多量（身高、误差、考试成绩）都呈现「中间多、两边少」的钟形。正态分布(normal distribution) $N(\mu,\sigma^2)$ 由均值(mean) $\mu$（钟顶位置）和标准差(standard deviation) $\sigma$（胖瘦）决定。
+      </div>
+      <div class="eq">$X\sim N(\mu,\sigma^2)$</div>
+      <p><b>标准化(standardize)</b>：任何正态都能换成标准正态 $Z\sim N(0,1)$，方法是减均值(mean)、除标准差(standard deviation)：</p>
+      <div class="eq">$Z=\frac{X-\mu}{\sigma}$</div>
+      <div class="callout tip">
+        <span class="label">经验法则</span>
+        约 68% 数据(data)落在 $\mu\pm\sigma$，95% 在 $\mu\pm2\sigma$，99.7% 在 $\mu\pm3\sigma$。这是「钟形」的快速心算。
+      </div>
+
+      <div class="example">
+        <div class="ex-head">例题 1 — 正态分布(normal distribution)求概率(probability)</div>
+        <div class="ex-body">
+          <div class="q">$X\sim N(100,15^2)$，求 $P(X<130)$。</div>
+          <details class="solution"><summary>显示分步解答</summary><div class="sol-body">
+            <ol class="steps">
+              <li><b>标准化(standardize)</b>：$Z=\dfrac{130-100}{15}=2$。</li>
+              <li><b>转成标准正态</b>：$P(X<130)=P(Z<2)$。</li>
+              <li><b>查表</b>：$\Phi(2)\approx0.9772$。</li>
+            </ol>
+            <p><b>答</b>：约 97.7% 的概率(probability)。即该量小于 130 的可能性很高。</p>
+          </div></details>
+        </div>
+      </div>
+
+      <h2 id="test">6. 假设检验(hypothesis testing)（Hypothesis testing，HL）</h2>
+      <div class="callout intuition">
+        <span class="label">直觉</span>
+        科学判断的套路：先假设「没效果」（$H_0$ 零假设(null hypothesis)），再收集数据(data)。如果观察到的结果在「没效果」前提下极不可能发生（p 值很小），就拒绝 $H_0$，认为「有效果」。
+        显著性水平(significance level) $\alpha$（常取 0.05）是「多小算极小」的门槛。
+      </div>
+      <ul>
+        <li><b>$H_0$</b>（零假设(null hypothesis)）：默认/无差异状态。</li>
+        <li><b>$H_1$</b>（备择假设(alternative hypothesis)）：你想证明的。</li>
+        <li><b>p 值</b>：在 $H_0$ 成立时，看到当前或更极端结果的概率(probability)。</li>
+        <li><b>决策</b>：若 $p<\alpha$ → 拒绝 $H_0$（结果显著）；否则不拒绝。</li>
+      </ul>
+      <div class="callout warn">
+        <span class="label">常见误区</span>
+        「不拒绝 $H_0$」≠「$H_0$ 为真」，只是「证据不足」。也不能说「证明」了什么——统计只谈概率(probability)性的证据强度。
+      </div>
+
+<!-- DEEP-SUPPLEMENT -->
+      <div class="callout">
+        <span class="label">推导 · 正态分布(normal distribution)为什么要「标准化」</span>
+        任何正态变量 $X\sim N(\mu,\sigma^2)$ 都可通过 $Z=\frac{X-\mu}{\sigma}$ 变成标准正态 $Z\sim N(0,1)$（均值(mean) 0、标准差(standard deviation) 1）。这样只需一张标准正态表，就能查任意正态的概率。求 $P(X<x)$ 就是查 $P\left(Z<\frac{x-\mu}{\sigma}\right)$。
+      </div>
+
+      <div class="example">
+        <div class="ex-head">例题 · 正态分布(normal distribution)求概率</div>
+        <div class="ex-body">
+          <div class="q">$X\sim N(100,15^2)$，求 $P(85<X<115)$。（已知 $\Phi(1)\approx0.8413$）</div>
+          <details class="solution"><summary>显示分步解答</summary><div class="sol-body">
+            <ol class="steps">
+              <li><b>标准化</b>：$Z=\frac{X-100}{15}$。</li>
+              <li><b>边界变换</b>：$85\to\frac{85-100}{15}=-1$，$115\to\frac{115-100}{15}=1$。</li>
+              <li><b>查表</b>：$P(-1<Z<1)=\Phi(1)-\Phi(-1)=0.8413-(1-0.8413)=0.8413-0.1587=0.6826$。</li>
+            </ol>
+            <p><b>答</b>：约 $68.3\%$。这正是「均值(mean)±1 个标准差(standard deviation)覆盖约 68%」的实证。</p>
+          </div></details>
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="ex-head">例题 · 假设检验(hypothesis testing)完整流程（比例）</div>
+        <div class="ex-body">
+          <div class="q">某厂宣称产品合格率 $p=0.9$。抽检 100 件，得 82 件合格。在 5% 显著水平(significance level)下，能否认为合格率下降了？（用近似正态）</div>
+          <details class="solution"><summary>显示分步解答</summary><div class="sol-body">
+            <ol class="steps">
+              <li><b>设假设</b>：$H_0:p=0.9$（无下降），$H_1:p<0.9$（下降，左侧检验）。</li>
+              <li><b>检验量</b>：样本比例 $\hat p=82/100=0.82$。在 $H_0$ 下 $\hat p\sim N\left(0.9,\frac{0.9\cdot0.1}{100}\right)=N(0.9,0.0009)$，标准差(standard deviation) $=0.03$。</li>
+              <li><b>算 z 值</b>：$z=\frac{0.82-0.9}{0.03}=-2.667$。</li>
+              <li><b>临界 / p 值</b>：左侧 5% 临界值 $z_{0.05}\approx-1.645$；或 p 值 $=P(Z<-2.667)\approx0.0038$。</li>
+              <li><b>结论</b>：$z=-2.667<-1.645$（或 p≈0.0038<0.05），拒绝 $H_0$。</li>
+            </ol>
+            <p><b>答</b>：有充分证据认为合格率已低于 90%。</p>
+          </div></details>
+        </div>
+      </div>
+
+      <div class="callout apply">
+        <span class="label">应用</span>
+        假设检验(hypothesis testing)无处不在：药物是否有效、新教法是否提分、生产线是否失控。核心思想：先假设「没变化($H_0$)」，再看「观察到的数据有多不可能」——若 p 值(p-value)很小，就拒绝 $H_0$。
+      </div>
+
+      <div class="callout exam">
+        <span class="label">考察点</span>
+        <ul>
+          <li>描述统计：均值(mean)/中位数(median)/标准差(standard deviation)的计算与含义；outliers 用 $1.5\times\text{IQR}$ 判。</li>
+          <li>二项分布(Binomial) $X\sim B(n,p)$、泊松(Poisson) $X\sim Po(\lambda)$ 的条件与期望(expectation) $np$、$\lambda$。</li>
+          <li>正态分布(normal distribution)：必会标准化查表；68–95–99.7 经验律。</li>
+          <li>假设检验(hypothesis testing)：写 $H_0/H_1$、选检验、算 p 值(p-value)或临界区域、下结论（必须回到情境）。</li>
+        </ul>
+      </div>
+
+      <div class="callout warn">
+        <span class="label">易错点</span>
+        <ul>
+          <li>二项分布(Binomial)要求「独立、固定概率、固定次数」；否则不能套。</li>
+          <li>正态近似二项分布(Binomial)需 $np>5$ 且 $n(1-p)>5$，并做连续性修正(continuity correction)。</li>
+          <li>假设检验(hypothesis testing)结论要写「拒绝/不拒绝 $H_0$」并联系实际问题，别只写数字。</li>
+          <li>泊松(Poisson)用于「单位时间/空间内的稀有事件发生数」，均值(mean)=方差(variance)=$\lambda$。</li>
+        </ul>
+      </div>
+
+      <div class="pager">
+        <a href="vectors.html"><span class="dir">← 上一站</span>③ 向量(vector)（3D 深度）</a>
+        <a class="next" href="calculus.html"><span class="dir">下一站（重点）→</span>⑤ 微积分(calculus)（深度）</a>
+      </div>
+
+      <footer class="foot">统计与概率(probability) · IBDP 数学 AA HL Topic 4（SL+HL）。与生活最贴近的一块。</footer>
+    </div>
+  </div>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>

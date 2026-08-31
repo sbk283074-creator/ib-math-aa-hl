@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>向量(vector)（3D 深度）· IB 数学 AA HL</title>
+<link rel="stylesheet" href="css/style.css">
+<script>
+  window.MathJax = { tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] } };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">IB 数学 · AA HL 学习站<small>零基础起步 · 一步步讲清楚</small></div>
+    <nav>
+      <div class="group-title">开始</div>
+      <a href="index.html">🏠 总览与学习路线</a>
+      <div class="group-title">五大主题</div>
+      <a href="na.html">① 数与代数</a>
+      <a href="functions.html">② 函数(function)</a>
+      <a href="gt.html">③ 几何与三角(trigonometric)（2D）</a>
+      <a href="vectors.html">③ 向量(vector)（3D 深度）<span class="tag">重点</span></a>
+      <a href="sp.html">④ 统计与概率(probability)</a>
+      <a href="calculus.html">⑤ 微积分(calculus)（深度）<span class="tag">重点</span></a>
+      <div class="group-title">本页目录</div>
+      <a href="#what">1. 向量(vector)是什么</a>
+      <a href="#ops">2. 加减与数乘</a>
+      <a href="#mag">3. 模长(magnitude)与单位向量(unit vector)</a>
+      <a href="#dot">4. 点积(dot product)（核心）</a>
+      <a href="#line">5. 直线(line)方程</a>
+      <a href="#plane">6. 平面(plane)方程</a>
+      <a href="#inter">7. 夹角(angle)与相交</a>
+    </nav>
+  </aside>
+  <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+  <div class="main">
+    <div class="topbar">
+      <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+      <strong>向量(vector)（3D 深度）</strong>
+    </div>
+
+    <div class="content">
+      <div class="breadcrumb"><a href="index.html">首页</a> / ③ 向量(vector)（3D）</div>
+      <h1>向量 Vector — 3D 深度讲解</h1>
+      <p class="subtitle">Topic 3（HL 部分）。这是 AA HL 公认最「绕」的一块，所以我们比别处更慢、更细。</p>
+
+      <div class="callout">
+        <span class="label">本页目标</span>
+        学完你应该能：用自己的话解释向量(vector)、点积(dot product)几何意义；写出直线(line)和平面(plane)方程；求两线夹角(angle)、线面夹角(angle)；判断并求交点(intersection)。
+      </div>
+
+      <h2 id="what">1. 向量(vector)到底是什么</h2>
+      <div class="callout intuition">
+        <span class="label">直觉</span>
+        标量(scalar)（scalar）只告诉你「多大」：温度是 20°C，距离(distance)是 5 km。<b>向量(vector)</b>同时告诉你「多大」<b>和</b>「朝哪」：
+        风「以 30 km/h 从北往南吹」就是一个向量(vector)。所以向量(vector) = <b>大小（模长(magnitude)）+ 方向</b>。光说「速度(velocity) 30」不够，必须说清方向。
+      </div>
+      <p>几何上，向量(vector)画成一支<strong>带箭头的线段</strong>：箭头长度 = 大小，箭头指向 = 方向。起点不重要——只要长度和方向相同，就是同一个向量(vector)（这叫「自由向量(vector)」）。</p>
+
+      <h3>三种写法（必须都会认）</h3>
+      <table class="tbl">
+        <tr><th>写法</th><th>含义</th><th>例子（同一个向量(vector)）</th></tr>
+        <tr><td>几何记号</td><td>字母上加箭头</td><td>$\vec{v}$ 或 $\mathbf{v}$</td></tr>
+        <tr><td>列向量(vector)（column）</td><td>从起点到终点的「横/纵/竖」位移(displacement)</td><td>$\begin{pmatrix} 3 \\ 1 \\ -2 \end{pmatrix}$</td></tr>
+        <tr><td>基向量(vector)（unit basis）</td><td>用 $\mathbf{i},\mathbf{j},\mathbf{k}$ 表示 x/y/z 方向</td><td>$3\mathbf{i}+1\mathbf{j}-2\mathbf{k}$</td></tr>
+      </table>
+      <div class="eq">$\begin{pmatrix} x \\ y \\ z \end{pmatrix} \;=\; x\mathbf{i}+y\mathbf{j}+z\mathbf{k}$</div>
+      <p>第三个数（z）是高度，<strong>只有在 3D 时才出现</strong>。2D 向量(vector)只有两行 $(x,y)$。</p>
+
+      <div class="callout tip">
+        <span class="label">怎么读列向量(vector)</span>
+        $\begin{pmatrix} 3 \\ 1 \\ -2 \end{pmatrix}$ 意思是：沿 x 走 3 步、沿 y 走 1 步、沿 z 往下走 2 步（负号=反向）。它描述的是「<b>位移(displacement)</b>」，不是某个固定点。
+      </div>
+
+      <h2 id="ops">2. 向量(vector)的加减与数乘</h2>
+
+      <h3>加法：把位移(displacement)接起来</h3>
+      <div class="callout intuition">
+        <span class="label">直觉</span>
+        你先走 $\mathbf{a}$ 再走 $\mathbf{b}$，总共相当于走 $\mathbf{a}+\mathbf{b}$。几何上把 $\mathbf{b}$ 的「尾巴」接到 $\mathbf{a}$ 的「箭头」上，从起点到终点就是和（三角形(triangle)法则）。
+      </div>
+      <div class="eq">$\begin{pmatrix} a_1 \\ a_2 \\ a_3 \end{pmatrix} + \begin{pmatrix} b_1 \\ b_2 \\ b_3 \end{pmatrix} = \begin{pmatrix} a_1+b_1 \\ a_2+b_2 \\ a_3+b_3 \end{pmatrix}$</div>
+      <p><b>对应分量(component)相加</b>——没有别的魔法，就是三个方向各自相加。</p>
+
+      <h3>减法：加一个反向的向量(vector)</h3>
+      <div class="callout intuition">
+        <span class="label">直觉</span>
+        $\mathbf{a}-\mathbf{b}$ 是「从 $\mathbf{b}$ 的终点指向 $\mathbf{a}$ 的终点」的向量(vector)。记住：$\overrightarrow{AB} = \mathbf{b}-\mathbf{a}$？不对——
+        从 A 到 B，终点减起点：$\overrightarrow{AB} = \overrightarrow{OB} - \overrightarrow{OA}$。
+      </div>
+      <div class="eq">$\overrightarrow{AB} = \mathbf{b} - \mathbf{a} \quad\text{其中 }\mathbf{a}=\overrightarrow{OA},\ \mathbf{b}=\overrightarrow{OB}$</div>
+      <p><b>这是 HL 最容易错的一点</b>：求「从 A 到 B 的向量(vector)」= B 的位置向量(position vector) − A 的位置向量(position vector)，顺序别反。</p>
+
+      <h3>数乘：拉长 / 缩短 / 反向</h3>
+      <div class="eq">$k\begin{pmatrix} a_1 \\ a_2 \\ a_3 \end{pmatrix} = \begin{pmatrix} k a_1 \\ k a_2 \\ k a_3 \end{pmatrix}$</div>
+      <p>$k>1$ 拉长；$0<k<1$ 缩短；$k<0$ 反向再缩放。数乘<b>不改变方向</b>（只反向或缩放），所以 $\mathbf{a}$ 与 $k\mathbf{a}$ 永远平行(parallel)。</p>
+
+      <div class="example">
+        <div class="ex-head">例题 1 — 位置向量(position vector)相减</div>
+        <div class="ex-body">
+          <div class="q">已知点 $A(1,2,-1)$、$B(4,0,3)$，求 $\overrightarrow{AB}$。</div>
+          <details class="solution"><summary>显示分步解答</summary><div class="sol-body">
+            <ol class="steps">
+              <li><b>写出位置向量(position vector)</b>：把坐标直接写成列向量(vector)，$\overrightarrow{OA}=\begin{pmatrix}1\\2\\-1\end{pmatrix},\ \overrightarrow{OB}=\begin{pmatrix}4\\0\\3\end{pmatrix}$。</li>
+              <li><b>用「终点减起点」</b>：$\overrightarrow{AB} = \overrightarrow{OB} - \overrightarrow{OA}$。</li>
+              <li><b>对应分量(component)相减</b>：$\begin{pmatrix}4-1\\0-2\\3-(-1)\end{pmatrix} = \begin{pmatrix}3\\-2\\4\end{pmatrix}$。</li>
+            </ol>
+            <p><b>答</b>：$\overrightarrow{AB}=\begin{pmatrix}3\\-2\\4\end{pmatrix}$。意思是「从 A 出发，x 走 3、y 退 2、z 升 4 就到 B」。</p>
+          </div></details>
+        </div>
+      </div>
+
+      <h2 id="mag">3. 模长(magnitude)与单位向量(unit vector)</h2>
+      <div class="callout intuition">
+        <span class="label">直觉</span>
+        模长(magnitude) $|\mathbf{v}|$（读作 v 的模(modulus)）就是这个向量(vector)的「实际长度」。在 2D 里它就是勾股定理：长度 $=\sqrt{x^2+y^2}$。3D 只是多一项 z。
+      </div>
+      <div class="eq">$|\mathbf{v}| = \sqrt{x^2 + y^2 + z^2}$</div>
+      <h4>单位向量(unit vector)：长度恰好为 1 的向量(vector)</h4>
+      <p>把任意向量(vector)「除以自己的长度」，方向不变，长度变成 1：</p>
+      <div class="eq">$\hat{\mathbf{v}} = \frac{\mathbf{v}}{|\mathbf{v}|} \quad(\text{「帽子」}\hat{}\text{ 表示单位向量})$</div>
+      <p>用途：当你只关心方向、不关心长度时用它（比如直线(line)的方向向量(direction vector)，下面会用到）。</p>
+
+      <div class="example">
+        <div class="ex-head">例题 2 — 求单位向量(unit vector)</div>
+        <div class="ex-body">
+          <div class="q">求 $\mathbf{v}=\begin{pmatrix}2\\-1\\2\end{pmatrix}$ 方向的单位向量(unit vector)。</div>
+          <details class="solution"><summary>显示分步解答</summary><div class="sol-body">
+            <ol class="steps">
+              <li><b>先算模长(magnitude)</b>：$|\mathbf{v}|=\sqrt{2^2+(-1)^2+2^2}=\sqrt{4+1+4}=\sqrt{9}=3$。</li>
+              <li><b>除以模长(magnitude)</b>：$\hat{\mathbf{v}}=\dfrac{1}{3}\begin{pmatrix}2\\-1\\2\end{pmatrix}=\begin{pmatrix}2/3\\-1/3\\2/3\end{pmatrix}$。</li>
+            </ol>
+            <p><b>验证</b>：它的长度 $=\sqrt{(2/3)^2+(-1/3)^2+(2/3)^2}=\sqrt{(4+1+4)/9}=1$ ✓</p>
+          </div></details>
+        </div>
+      </div>
+
+      <h2 id="dot">4. 点积(dot product)（dot product）— 本页最核心</h2>
+      <div class="callout intuition">
+        <span class="label">直觉（最重要）</span>
+        点积(dot product) $\mathbf{a}\cdot\mathbf{b}$ 衡量「两个向量(vector)有多同向」。
+        如果它们指向相同方向，点积(dot product)是正且最大；垂直(perpendicular)时点积(dot product) = 0（完全不相关(correlation)）；反向时点积(dot product)为负。
+        它把两个向量(vector)「压」成一个数字，这个数字藏着它们之间的夹角(angle)信息。
+      </div>
+
+      <h3>两种等价定义（必须都懂）</h3>
+      <div class="eq">$\mathbf{a}\cdot\mathbf{b} = a_1b_1 + a_2b_2 + a_3b_3 \qquad\text{（代数定义：对应分量相乘再相加）}$</div>
+      <div class="eq">$\mathbf{a}\cdot\mathbf{b} = |\mathbf{a}|\,|\mathbf{b}|\cos\theta \qquad\text{（几何定义：长度×长度×夹角的余弦）}$</div>
+      <p>这两个式子说的是<strong>同一件事</strong>。把两个结合起来，你就能求夹角(angle)：</p>
+      <div class="eq">$\cos\theta = \frac{\mathbf{a}\cdot\mathbf{b}}{|\mathbf{a}|\,|\mathbf{b}|}$</div>
+
+      <h3>为什么垂直(perpendicular)时点积(dot product)为 0</h3>
+      <div class="callout">
+        <span class="label">推导</span>
+        几何定义里，若 $\theta=90^\circ$，则 $\cos 90^\circ = 0$，所以 $\mathbf{a}\cdot\mathbf{b}=0$。
+        反过来，若 $\mathbf{a}\cdot\mathbf{b}=0$ 且两向量(vector)都非零，则 $\cos\theta=0$，即 $\theta=90^\circ$ → <b>垂直(perpendicular)</b>。
+        这就是「点积(dot product) = 0 ⟺ 垂直(perpendicular)」的来源，考试高频。
+      </div>
+
+      <h3>点积(dot product)的应用：向量投影(projection)</h3>
+      <div class="callout apply">
+        <span class="label">应用</span>
+        「投影(projection)」就是「把 $\mathbf{a}$ 在 $\mathbf{b}$ 方向上踩扁成多长」。比如物理里把重力(gravity)投影到斜面上得到沿斜面的分力，或求一个点到直线(line)的垂足。标量(scalar)投影长度公式直接从几何定义推出：
+      </div>
+      <div class="eq">$\text{comp}_{\mathbf{b}}\mathbf{a}=\frac{\mathbf{a}\cdot\mathbf{b}}{|\mathbf{b}|}$</div>
+      <p>而「投影向量(vector)」是把它再乘回 $\mathbf{b}$ 方向的单位向量(unit vector)：</p>
+      <div class="eq">$\text{proj}_{\mathbf{b}}\mathbf{a}=\left(\frac{\mathbf{a}\cdot\mathbf{b}}{|\mathbf{b}|^2}\right)\mathbf{b}$</div>
+      <div class="callout">
+        <span class="label">推导</span>
+        由几何定义 $\mathbf{a}\cdot\mathbf{b}=|\mathbf{a}||\mathbf{b}|\cos\theta$，两边除以 $|\mathbf{b}|$ 得 $|\mathbf{a}|\cos\theta=\dfrac{\mathbf{a}\cdot\mathbf{b}}{|\mathbf{b}|}$——这正是 $\mathbf{a}$ 在 $\mathbf{b}$ 方向上的有向长度（标量(scalar)投影）。再乘以 $\mathbf{b}$ 方向的单位向量(unit vector) $\mathbf{b}/|\mathbf{b}|$，就得到投影向量(vector)公式。一句话：<b>点积(dot product) ÷ 长度 = 投影(projection)</b>。
+      </div>
+
+      <div class="example">
+        <div class="ex-head">例题 3.5 — 求投影向量(vector)（点积(dot product)的应用）</div>
+        <div class="ex-body">
+          <div class="q">$\mathbf{a}=\begin{pmatrix}4\\1\end{pmatrix},\ \mathbf{b}=\begin{pmatrix}3\\0\end{pmatrix}$，求 $\mathbf{a}$ 在 $\mathbf{b}$ 上的投影向量(vector) $\text{proj}_{\mathbf{b}}\mathbf{a}$。</div>
+          <details class="solution"><summary>显示分步解答</summary><div class="sol-body">
+            <ol class="steps">
+              <li><b>点积(dot product)</b>：$\mathbf{a}\cdot\mathbf{b}=4\cdot3+1\cdot0=12$。</li>
+              <li><b>$\mathbf{b}$ 长度平方</b>：$|\mathbf{b}|^2=3^2+0^2=9$。</li>
+              <li><b>套公式</b>：$\text{proj}_{\mathbf{b}}\mathbf{a}=\dfrac{12}{9}\begin{pmatrix}3\\0\end{pmatrix}=\dfrac{4}{3}\begin{pmatrix}3\\0\end{pmatrix}=\begin{pmatrix}4\\0\end{pmatrix}$。</li>
+            </ol>
+            <p><b>答</b>：投影向量(vector) $\begin{pmatrix}4\\0\end{pmatrix}$。直观上 $\mathbf{b}$ 沿 x 轴、$\mathbf{a}$ 的 x 分量正是 4，所以投影(projection)就是 $(4,0)$ ✓</p>
+          </div></details>
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="ex-head">例题 3 — 用点积(dot product)判垂直(perpendicular)、求夹角(angle)</div>
+        <div class="ex-body">
+          <div class="q">$\mathbf{a}=\begin{pmatrix}1\\2\\3\end{pmatrix},\ \mathbf{b}=\begin{pmatrix}2\\-1\\0\end{pmatrix}$。(a) 它们垂直(perpendicular)吗？(b) 若不垂直(perpendicular)，求夹角(angle)。</div>
+          <details class="solution"><summary>显示分步解答</summary><div class="sol-body">
+            <ol class="steps">
+              <li><b>算代数点积(dot product)</b>：$\mathbf{a}\cdot\mathbf{b}=1\cdot2 + 2\cdot(-1) + 3\cdot0 = 2-2+0=0$。</li>
+              <li><b>判垂直(perpendicular)</b>：点积(dot product)为 0 → 两向量(vector)垂直(perpendicular)。所以 (a) 答：<b>是，垂直(perpendicular)</b>。(b) 夹角(angle)就是 $90^\circ$，无需再算。</li>
+            </ol>
+            <p><b>小结</b>：一算点积(dot product)就立刻知道垂不垂直(perpendicular)，比画图快多了。</p>
+          </div></details>
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="ex-head">例题 4 — 求两向量(vector)夹角(angle)（完整流程）</div>
+        <div class="ex-body">
+          <div class="q">$\mathbf{p}=\begin{pmatrix}1\\0\\0\end{pmatrix},\ \mathbf{q}=\begin{pmatrix}1\\1\\0\end{pmatrix}$，求夹角(angle) $\theta$。</div>
+          <details class="solution"><summary>显示分步解答</summary><div class="sol-body">
+            <ol class="steps">
+              <li><b>点积(dot product)</b>：$\mathbf{p}\cdot\mathbf{q}=1\cdot1+0\cdot1+0\cdot0=1$。</li>
+              <li><b>各自模长(magnitude)</b>：$|\mathbf{p}|=\sqrt{1}=1$，$|\mathbf{q}|=\sqrt{1+1}=\sqrt{2}$。</li>
+              <li><b>代公式</b>：$\cos\theta=\dfrac{1}{1\cdot\sqrt{2}}=\dfrac{1}{\sqrt{2}}$。</li>
+              <li><b>反余弦(cosine)</b>：$\theta=\arccos(1/\sqrt{2})=45^\circ$。</li>
+            </ol>
+            <p><b>答</b>：$45^\circ$。（其实 $\mathbf{p}$ 沿 x 轴、$\mathbf{q}$ 在 xy 平面(plane) 45°，一眼也能看出来——点积(dot product)法在 3D 里救场。）</p>
+          </div></details>
+        </div>
+      </div>
+
+      <div class="callout exam">
+        <span class="label">考察点</span>
+        点积(dot product)与夹角(angle)是 HL 的「送分 + 送命题」区，考官常这样考：
+        <ul>
+          <li>给两个向量(vector)判断平行(parallel)/垂直(perpendicular)——记住：垂直(perpendicular)⟺ 点积(dot product)=0；平行(parallel)⟺ 一个是另一个的数倍。</li>
+          <li>给坐标求两向量(vector)/两线夹角(angle)——流程永远是「点积(dot product) → 各自模长(magnitude) → $\cos\theta$ → 反余弦(cosine)」。</li>
+          <li>应用投影(projection)求分量或距离（见上）。</li>
+          <li>易错：夹角(angle)取 $0^\circ\sim180^\circ$ 的<strong>最小角</strong>，用反余弦(cosine)直接得到；若问「钝角」，注意 $\cos\theta<0$ 的情形。</li>
+        </ul>
+      </div>
+
+      <h2 id="line">5. 直线(line)的向量方程(vector equation)</h2>
+      <div class="callout intuition">
+        <span class="label">直觉</span>
+        一条直线(line) = 「一个已知点」+「一直朝某个方向走」。所以直线(line)方程是：
+        <b>位置 = 起点 + 参数(parameter) × 方向</b>。参数(parameter) $\lambda$ 取遍所有实数，你就走遍整条直线(line)。
+      </div>
+      <div class="eq">$\mathbf{r} = \mathbf{a} + \lambda \mathbf{d}, \quad \lambda \in \mathbb{R}$</div>
+      <ul>
+        <li>$\mathbf{r}=\begin{pmatrix}x\\y\\z\end{pmatrix}$：直线(line)上任意一点的坐标（变量）。</li>
+        <li>$\mathbf{a}$：直线(line)上某个<strong>固定已知点</strong>（位置向量(position vector)）。</li>
+        <li>$\mathbf{d}$：直线(line)的<strong>方向向量(direction vector)</strong>（非零即可，常用单位向量(unit vector)或最简整数）。</li>
+        <li>$\lambda$：<strong>参数(parameter)</strong>，实数。换一个 $\lambda$ 就得到直线(line)上另一个点。</li>
+      </ul>
+      <div class="callout tip">
+        <span class="label">关键理解</span>
+        一条直线(line)的<strong>方向向量(direction vector)不唯一</strong>：$\mathbf{d}$ 和 $2\mathbf{d}$、$-3\mathbf{d}$ 都代表同一直线(line)（只改了「步长/反向」）。
+        写方程时挑最简单的整数方向向量(direction vector)就行。
+      </div>
+
+      <div class="example">
+        <div class="ex-head">例题 5 — 由两点写直线(line)方程</div>
+        <div class="ex-body">
+          <div class="q">过点 $A(1,2,3)$ 和 $B(4,5,3)$，写出该直线(line)的向量方程(vector equation)。</div>
+          <details class="solution"><summary>显示分步解答</summary><div class="sol-body">
+            <ol class="steps">
+              <li><b>取一个点当 $\mathbf{a}$</b>：用 A，$\mathbf{a}=\begin{pmatrix}1\\2\\3\end{pmatrix}$。</li>
+              <li><b>方向向量(direction vector) = 从 A 到 B</b>：$\mathbf{d}=\overrightarrow{AB}=\mathbf{b}-\mathbf{a}=\begin{pmatrix}4-1\\5-2\\3-3\end{pmatrix}=\begin{pmatrix}3\\3\\0\end{pmatrix}$。</li>
+              <li><b>套公式</b>：$\mathbf{r}=\begin{pmatrix}1\\2\\3\end{pmatrix}+\lambda\begin{pmatrix}3\\3\\0\end{pmatrix}$。</li>
+            </ol>
+            <p><b>答</b>：$\mathbf{r}=\begin{pmatrix}1\\2\\3\end{pmatrix}+\lambda\begin{pmatrix}3\\3\\0\end{pmatrix}$。可化简为 $\mathbf{r}=\begin{pmatrix}1\\2\\3\end{pmatrix}+\lambda\begin{pmatrix}1\\1\\0\end{pmatrix}$（方向向量(direction vector)除以 3，等价）。</p>
+          </div></details>
+        </div>
+      </div>
+
+      <h3>直线(line)的「参数(parameter)式」与「笛卡尔式」</h3>
+      <p>把向量方程(vector equation)拆成三个分量(component)，得到参数(parameter)式：</p>
+      <div class="eq">$x = a_1 + \lambda d_1,\quad y = a_2 + \lambda d_2,\quad z = a_3 + \lambda d_3$</div>
+      <p>若方向向量(direction vector)各分量(component)非零，消去 $\lambda$ 可得笛卡尔对称式：$\dfrac{x-a_1}{d_1}=\dfrac{y-a_2}{d_2}=\dfrac{z-a_3}{d_3}$。HB 考卷两种都可能要你互化。</p>
+
+      <h2 id="plane">6. 平面(plane)的向量方程(vector equation)</h2>
+      <div class="callout intuition">
+        <span class="label">直觉</span>
+        平面(plane) = 「一张无限大的纸」。要固定一张纸，需要：① 纸上一个点；② 纸的「朝向」——用一个<strong>法向量(normal vector) $\mathbf{n}$</strong>（垂直(perpendicular)戳穿纸的箭头）来描述。
+        纸上的任意点 $\mathbf{r}$ 满足：它相对起点的位移(displacement)，和法向量(normal vector)垂直(perpendicular)（$\mathbf{n}\cdot(\mathbf{r}-\mathbf{a})=0$）。
+      </div>
+
+      <h3>形式一：点法式（最常用）</h3>
+      <div class="eq">$\mathbf{r}\cdot\mathbf{n} = \mathbf{a}\cdot\mathbf{n}$</div>
+      <ul>
+        <li>$\mathbf{n}$：平面(plane)的<strong>法向量(normal vector)</strong>（normal，垂直(perpendicular)平面(plane)）。</li>
+        <li>$\mathbf{a}$：平面(plane)上已知点。右边 $\mathbf{a}\cdot\mathbf{n}$ 是个常数，常记作 $D$。</li>
+      </ul>
+      <p>展开(expansion)成分量(component)就是熟悉的平面(plane)方程 $n_1x+n_2y+n_3z=D$。</p>
+
+      <h3>形式二：参数(parameter)式（两个方向向量(direction vector)张成）</h3>
+      <div class="eq">$\mathbf{r} = \mathbf{a} + \lambda \mathbf{b} + \mu \mathbf{c}, \quad \lambda,\mu\in\mathbb{R}$</div>
+      <p>$\mathbf{b},\mathbf{c}$ 是平面(plane)内两个<strong>不平行(parallel)</strong>的方向向量(direction vector)。$\lambda,\mu$ 两个参数(parameter)才能铺满整张纸（直线(line)只有一个参数(parameter)）。</p>
+
+      <div class="example">
+        <div class="ex-head">例题 6 — 由法向量(normal vector)写平面(plane)方程</div>
+        <div class="ex-body">
+          <div class="q">平面(plane)过点 $A(1,1,1)$，法向量(normal vector) $\mathbf{n}=\begin{pmatrix}2\\-1\\3\end{pmatrix}$，求其方程（笛卡尔式）。</div>
+          <details class="solution"><summary>显示分步解答</summary><div class="sol-body">
+            <ol class="steps">
+              <li><b>点法式</b>：$\mathbf{r}\cdot\mathbf{n}=\mathbf{a}\cdot\mathbf{n}$。</li>
+              <li><b>算右边常数</b>：$\mathbf{a}\cdot\mathbf{n}=1\cdot2+1\cdot(-1)+1\cdot3=2-1+3=4$。</li>
+              <li><b>展开(expansion)左边</b>：$\begin{pmatrix}x\\y\\z\end{pmatrix}\cdot\begin{pmatrix}2\\-1\\3\end{pmatrix}=2x-y+3z$。</li>
+              <li><b>合并</b>：$2x-y+3z=4$。</li>
+            </ol>
+            <p><b>答</b>：平面(plane)方程 $2x-y+3z=4$。检验：代入 A(1,1,1) → 2−1+3=4 ✓</p>
+          </div></details>
+        </div>
+      </div>
+
+      <div class="callout exam">
+        <span class="label">考察点</span>
+        直线(line)、平面(plane)方程是 HL 计算大题的「骨架」，常考：
+        <ul>
+          <li>由两点写直线(line)方程（方向向量(direction vector) = 终点 − 起点）。</li>
+          <li>由法向量(normal vector) + 一点写平面(plane)方程（点法式）。</li>
+          <li>线面/面面夹角(angle)用点积(dot product)（线面用 $\sin\phi$，别混）。</li>
+          <li>求交点(intersection)必须联立，两条直线(line)用<strong>不同参数(parameter)</strong>。</li>
+        </ul>
+      </div>
+
+      <div class="example">
+        <div class="ex-head">例题 6.5 — 点到平面的距离（经典应用）</div>
+        <div class="ex-body">
+          <div class="q">求点 $P(1,2,3)$ 到平面(plane) $2x-y+3z=4$ 的距离。</div>
+          <details class="solution"><summary>显示分步解答</summary><div class="sol-body">
+            <ol class="steps">
+              <li><b>认出法向量(normal vector)</b>：平面(plane) $2x-y+3z=4$ 的法向量(normal vector) $\mathbf{n}=(2,-1,3)$，常数 $D=4$。</li>
+              <li><b>取平面上一点</b>：令 $x=1,y=1$，则 $2-1+3z=4\Rightarrow z=1$，得 $A(1,1,1)$ 在平面(plane)上（代入验证 $2-1+3=4$ ✓）。</li>
+              <li><b>向量(vector) $\overrightarrow{AP}$</b>：$P-A=(0,1,2)$。</li>
+              <li><b>距离 = 投影(projection)长度</b>：$d=\dfrac{|\overrightarrow{AP}\cdot\mathbf{n}|}{|\mathbf{n}|}=\dfrac{|0\cdot2+1\cdot(-1)+2\cdot3|}{\sqrt{2^2+(-1)^2+3^2}}=\dfrac{|-1+6|}{\sqrt{14}}=\dfrac{5}{\sqrt{14}}$。</li>
+            </ol>
+            <p><b>答</b>：距离 $d=\dfrac{5}{\sqrt{14}}$。思路：把「点到平面(plane)」转化为「连线在法向量(normal vector)方向上的投影(projection)长度」。</p>
+          </div></details>
+        </div>
+      </div>
+
+      <h2 id="inter">7. 夹角(angle)与相交</h2>
+
+      <h3>两直线(line)夹角(angle)</h3>
+      <p>取各自方向向量(direction vector) $\mathbf{d}_1,\mathbf{d}_2$，用点积(dot product)公式求它们之间的最小角：</p>
+      <div class="eq">$\cos\theta = \frac{\mathbf{d}_1\cdot\mathbf{d}_2}{|\mathbf{d}_1|\,|\mathbf{d}_2|}$</div>
+
+      <h3>直线(line)与平面(plane)夹角(angle) $\phi$</h3>
+      <div class="callout intuition">
+        <span class="label">直觉</span>
+        线面夹角(angle)不是用方向向量(direction vector)和法向量(normal vector)直接夹，而是用<strong>它们的余角</strong>。
+        先求直线(line)方向 $\mathbf{d}$ 与法向量(normal vector) $\mathbf{n}$ 的夹角(angle) $\alpha$，则线面夹角(angle) $\phi = 90^\circ-\alpha$。
+        公式写作（直接给结果）：
+      </div>
+      <div class="eq">$\sin\phi = \frac{|\mathbf{d}\cdot\mathbf{n}|}{|\mathbf{d}|\,|\mathbf{n}|}$</div>
+      <p>记忆法：线「贴着」平面(plane)时 $\phi=0$，此时 $\mathbf{d}\perp\mathbf{n}$（$\mathbf{d}\cdot\mathbf{n}=0$），右边为 0 → $\sin\phi=0$ ✓ 自洽。</p>
+
+      <h3>两平面(plane)夹角(angle)</h3>
+      <div class="eq">$\cos\theta = \frac{|\mathbf{n}_1\cdot\mathbf{n}_2|}{|\mathbf{n}_1|\,|\mathbf{n}_2|}$</div>
+      <p>取两法向量(normal vector)的夹角(angle)（加绝对值取锐角）。</p>
+
+      <h3>求交点(intersection)（HL 必考）</h3>
+      <div class="callout">
+        <span class="label">统一思路</span>
+        交点(intersection)同时满足两条/两个对象的方程。做法：给每条直线(line)用<strong>不同参数(parameter)</strong>（如 $\lambda,\mu$），把向量方程(vector equation)拆成 x/y/z 三个等式，联立解出参数(parameter)，再代回求坐标。
+      </div>
+
+      <div class="example">
+        <div class="ex-head">例题 7 — 直线(line)与平面(plane)交点(intersection)</div>
+        <div class="ex-body">
+          <div class="q">直线(line) $L:\ \mathbf{r}=\begin{pmatrix}1\\0\\1\end{pmatrix}+\lambda\begin{pmatrix}1\\1\\-1\end{pmatrix}$，平面(plane) $\Pi:\ x+y+z=3$。求交点(intersection)。</div>
+          <details class="solution"><summary>显示分步解答</summary><div class="sol-body">
+            <ol class="steps">
+              <li><b>直线(line)的参数(parameter)式</b>：由向量方程(vector equation)拆出 $x=1+\lambda,\ y=\lambda,\ z=1-\lambda$。</li>
+              <li><b>代入平面(plane)</b>：把 x,y,z 代进 $x+y+z=3$：$(1+\lambda)+\lambda+(1-\lambda)=3$。</li>
+              <li><b>解 $\lambda$</b>：$2+\lambda=3 \Rightarrow \lambda=1$。</li>
+              <li><b>代回求坐标</b>：$x=2,\ y=1,\ z=0$。</li>
+            </ol>
+            <p><b>答</b>：交点(intersection) $(2,1,0)$。检验：2+1+0=3 ✓ 且代入直线(line) $\lambda=1$ 得同一点 ✓</p>
+          </div></details>
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="ex-head">例题 8 — 两平面(plane)交线</div>
+        <div class="ex-body">
+          <div class="q">求平面(plane) $x+y+z=6$ 与 $x-y=0$ 的交线方向向量(direction vector)。</div>
+          <details class="solution"><summary>显示分步解答</summary><div class="sol-body">
+            <ol class="steps">
+              <li><b>两法向量(normal vector)</b>：$\mathbf{n}_1=(1,1,1)$，$\mathbf{n}_2=(1,-1,0)$。</li>
+              <li><b>交线方向 = 同时垂直(perpendicular)于两法向量(normal vector)</b> → 用叉积(cross product) $\mathbf{d}=\mathbf{n}_1\times\mathbf{n}_2$（叉积(cross product)见下）。</li>
+              <li><b>算叉积(cross product)</b>：$\mathbf{d}=\begin{pmatrix}1\\1\\1\end{pmatrix}\times\begin{pmatrix}1\\-1\\0\end{pmatrix}=\begin{pmatrix}1\cdot0-1\cdot(-1)\\ 1\cdot1-1\cdot0\\ 1\cdot(-1)-1\cdot1\end{pmatrix}=\begin{pmatrix}1\\1\\-2\end{pmatrix}$。</li>
+            </ol>
+            <p><b>答</b>：交线方向向量(direction vector) $\begin{pmatrix}1\\1\\-2\end{pmatrix}$。再任取满足两方程的一点（如令 y=x，代得 $2x+z=6$，取 x=1,z=4 → 点(1,1,4)）即可写出直线(line)。</p>
+          </div></details>
+        </div>
+      </div>
+
+      <h3>补充：叉积(cross product)（求垂直(perpendicular)向量(vector)）</h3>
+      <div class="callout">
+        <span class="label">定义与用途</span>
+        叉积(cross product) $\mathbf{a}\times\mathbf{b}$ 的结果是一个<strong>同时垂直(perpendicular)于 $\mathbf{a}$ 和 $\mathbf{b}$</strong> 的向量(vector)，长度 $=|\mathbf{a}||\mathbf{b}|\sin\theta$。
+        用来求平面(plane)的法向量(normal vector)（已知平面(plane)内两方向向量(direction vector)时）或两平面(plane)交线方向（上题）。
+        <div class="eq">$\begin{pmatrix}a_1\\a_2\\a_3\end{pmatrix}\times\begin{pmatrix}b_1\\b_2\\b_3\end{pmatrix}=\begin{pmatrix}a_2b_3-a_3b_2\\ a_3b_1-a_1b_3\\ a_1b_2-a_2b_1\end{pmatrix}$</div>
+        记忆：用「行列式」或「口诀」都行，考试常直接给公式，重点是<strong>知道它产出垂直(perpendicular)向量(vector)</strong>。
+      </div>
+
+      <div class="callout warn">
+        <span class="label">HL 易错清单</span>
+        <ul>
+          <li>$\overrightarrow{AB}$ 是「终点−起点」，顺序别反。</li>
+          <li>点积(dot product)结果是<strong>一个数</strong>（标量(scalar)），不是向量(vector)。</li>
+          <li>垂直(perpendicular) ⟺ 点积(dot product)为 0；平行(parallel) ⟺ 一个是另一个的数倍。</li>
+          <li>线面夹角(angle)用 $\sin\phi=|\mathbf{d}\cdot\mathbf{n}|/(|\mathbf{d}||\mathbf{n}|)$，别误用 $\cos$。</li>
+          <li>联立求交点(intersection)时，两条直线(line)的参数(parameter)要取<strong>不同字母</strong>。</li>
+        </ul>
+      </div>
+
+      <div class="pager">
+        <a href="gt.html"><span class="dir">← 上一站</span>③ 几何与三角(trigonometric)（2D）</a>
+        <a class="next" href="sp.html"><span class="dir">下一站 →</span>④ 统计与概率(probability)</a>
+      </div>
+
+      <footer class="foot">向量(vector)（3D）深度讲解 · IBDP 数学 AA HL Topic 3（HL）。推导为主，公式为辅。</footer>
+    </div>
+  </div>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>

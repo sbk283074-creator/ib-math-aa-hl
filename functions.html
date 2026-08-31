@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>函数(function) · IB 数学 AA HL</title>
+<link rel="stylesheet" href="css/style.css">
+<script>
+  window.MathJax = { tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] } };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">IB 数学 · AA HL 学习站<small>零基础起步 · 一步步讲清楚</small></div>
+    <nav>
+      <div class="group-title">开始</div>
+      <a href="index.html">🏠 总览与学习路线</a>
+      <div class="group-title">五大主题</div>
+      <a href="na.html">① 数与代数</a>
+      <a href="functions.html">② 函数(function)</a>
+      <a href="gt.html">③ 几何与三角(trigonometric)（2D）</a>
+      <a href="vectors.html">③ 向量(vector)（3D 深度）<span class="tag">重点</span></a>
+      <a href="sp.html">④ 统计与概率(probability)</a>
+      <a href="calculus.html">⑤ 微积分(calculus)（深度）<span class="tag">重点</span></a>
+      <div class="group-title">本页目录</div>
+      <a href="#what">1. 函数(function)是什么</a>
+      <a href="#families">2. 函数(function)家族</a>
+      <a href="#transform">3. 图像(graph)变换(transformation)</a>
+      <a href="#inverse">4. 反函数(inverse function)</a>
+      <a href="#hl">5. HL 拓展</a>
+    </nav>
+  </aside>
+  <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+  <div class="main">
+    <div class="topbar">
+      <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+      <strong>函数(function)</strong>
+    </div>
+
+    <div class="content">
+      <div class="breadcrumb"><a href="index.html">首页</a> / ② 函数(function)</div>
+      <h1>函数 Functions</h1>
+      <p class="subtitle">Topic 2。函数(function)是「把 x 变成 y 的规则」。学懂它，你就有了看世界的「图像(graph)语言」。</p>
+
+      <h2 id="what">1. 函数(function)到底是什么</h2>
+      <div class="callout intuition">
+        <span class="label">直觉</span>
+        函数(function)像一台机器：你喂一个输入 x，它按固定规则吐出一个输出 y。同一个 x 只能对应<strong>唯一</strong>一个 y（但不同 x 可以对应同一个 y）。
+        记号 $f(x)$ 读「f of x」，就是「机器 f 作用在 x 上」的结果。
+      </div>
+
+      <h3>定义域(domain)、值域(range)、映射(mapping)</h3>
+      <ul>
+        <li><b>定义域 Domain</b>：所有「允许喂进去」的 x 的集合（常受根号、分母、对数(logarithm)限制）。</li>
+        <li><b>值域 Range</b>：所有可能「吐出来」的 y 的集合。</li>
+        <li><b>一对一 / 多对一</b>：函数(function)允许多个 x 映射(mapping)到同一 y（多对一）；但<strong>不能</strong>一个 x 映射(mapping)到多个 y。</li>
+      </ul>
+      <div class="callout tip">
+        <span class="label">定义域(domain)常见限制</span>
+        分母≠0；偶次根号内 ≥0；$\log_a x$ 要求 $x>0$。这些会直接决定哪些 x 不能用。
+      </div>
+
+      <h2 id="families">2. 常见函数(function)家族</h2>
+      <table class="tbl">
+        <tr><th>家族</th><th>样子</th><th>特征 / 图像(graph)</th></tr>
+        <tr><td>线性 Linear</td><td>$f(x)=mx+c$</td><td>直线(line)，斜率 m，截距 c</td></tr>
+        <tr><td>二次 Quadratic</td><td>$f(x)=ax^2+bx+c$</td><td>抛物线，开口看 a 符号</td></tr>
+        <tr><td>指数 Exponential</td><td>$f(x)=a^x\ (a>0)$</td><td>快速增长；过 (0,1)；水平渐近线 y=0</td></tr>
+        <tr><td>对数 Logarithmic</td><td>$f(x)=\log_a x$</td><td>指数(exponent)的反函数(inverse function)；竖直渐近线 x=0</td></tr>
+        <tr><td>三角 Trig</td><td>$\sin x,\cos x,\tan x$</td><td>周期性波动</td></tr>
+        <tr><td>绝对值 Modulus</td><td>$f(x)=|x|$</td><td>V 形，负的翻正</td></tr>
+        <tr><td>倒数 Reciprocal</td><td>$f(x)=1/x$</td><td>两支双曲线；渐近线 x=0,y=0</td></tr>
+      </table>
+
+      <div class="callout intuition">
+        <span class="label">指数 vs 对数(logarithm)</span>
+        它们是「互逆机器」：先 $2^x$ 再 $\log_2$ 回到原数（在定义域(domain)内）。图像(graph)关于 $y=x$ 对称——这正是下一节「反函数(inverse function)」的特例。
+      </div>
+
+      <h2 id="transform">3. 图像(graph)变换(transformation)（看公式想图像(graph)）</h2>
+      <div class="callout intuition">
+        <span class="label">记忆口诀</span>
+        「括号里动 x = 左右（易反）；括号外动 y = 上下」。具体：
+      </div>
+      <table class="tbl">
+        <tr><th>变换(transformation)</th><th>作用方式</th><th>图像(graph)变化</th></tr>
+        <tr><td>平移(translation)</td><td>$f(x-a)$</td><td>向右移 a（减号反而右移！）</td></tr>
+        <tr><td>平移(translation)</td><td>$f(x)+b$</td><td>向上移 b</td></tr>
+        <tr><td>关于 y 轴反射(reflection)</td><td>$f(-x)$</td><td>左右翻转</td></tr>
+        <tr><td>关于 x 轴反射(reflection)</td><td>$-f(x)$</td><td>上下翻转</td></tr>
+        <tr><td>纵向拉伸(stretch)</td><td>$k f(x)$</td><td>纵向乘 k 倍</td></tr>
+        <tr><td>横向拉伸(stretch)</td><td>$f(kx)$</td><td>横向压缩为 1/k</td></tr>
+      </table>
+      <div class="callout warn">
+        <span class="label">最易错</span>
+        $f(x-3)$ 是<strong>向右</strong>移 3（不是左）；$f(2x)$ 是横向<strong>压缩</strong>一半（不是拉长）。因为变换(transformation)作用在「输入 x」上时方向会反过来。
+      </div>
+
+      <h2 id="inverse">4. 反函数(inverse function)（Inverse function）</h2>
+      <div class="callout intuition">
+        <span class="label">直觉</span>
+        反函数(inverse function)是「倒放机器」：如果 f 把 2 变成 5，反函数(inverse function) $f^{-1}$ 就把 5 变回 2。图像(graph)上，反函数(inverse function)是原函数(antiderivative)<strong>关于 $y=x$ 的镜像</strong>。
+      </div>
+      <div class="eq">$f^{-1}(f(x))=x,\quad f(f^{-1}(x))=x$</div>
+      <h3>求反函数(inverse function)的步骤</h3>
+      <ol class="steps">
+        <li>把 $y=f(x)$ 写出。</li>
+        <li>交换 x 和 y（镜像的核心）。</li>
+        <li>解出新的 y，即 $f^{-1}(x)$。</li>
+      </ol>
+      <div class="callout tip">
+        <span class="label">重要性质</span>
+        反函数(inverse function)存在 ⟺ 原函数(antiderivative)是<strong>一对一</strong>的（水平线检验：任何水平线最多交图一次）。
+        反函数(inverse function)的<strong>定义域(domain) = 原函数(antiderivative)的值域(range)</strong>，反之亦然。
+      </div>
+
+      <div class="example">
+        <div class="ex-head">例题 1 — 求反函数(inverse function)</div>
+        <div class="ex-body">
+          <div class="q">求 $f(x)=2x+3$ 的反函数(inverse function)。</div>
+          <details class="solution"><summary>显示分步解答</summary><div class="sol-body">
+            <ol class="steps">
+              <li><b>写 y</b>：$y=2x+3$。</li>
+              <li><b>交换</b>：$x=2y+3$。</li>
+              <li><b>解 y</b>：$2y=x-3 \Rightarrow y=\dfrac{x-3}{2}$。</li>
+            </ol>
+            <p><b>答</b>：$f^{-1}(x)=\dfrac{x-3}{2}$。检验：$f^{-1}(f(1))=f^{-1}(5)=(5-3)/2=1$ ✓</p>
+          </div></details>
+        </div>
+      </div>
+
+      <h2 id="hl">5. HL 拓展</h2>
+      <h3>奇函数(odd function)与偶函数(even function)</h3>
+      <div class="eq">$\text{偶：}f(-x)=f(x)\ (\text{关于 y 轴对称，如 }x^2)\quad \text{奇：}f(-x)=-f(x)\ (\text{关于原点对称，如 }x^3)$</div>
+
+      <h3>多项式(polynomial)：因式定理(factor theorem)与余数定理(remainder theorem)</h3>
+      <div class="callout">
+        <span class="label">定理</span>
+        <b>余数定理(remainder theorem)</b>：多项式(polynomial) $P(x)$ 除以 $(x-a)$ 的余数 = $P(a)$。<br>
+        <b>因式定理(factor theorem)</b>：若 $P(a)=0$，则 $(x-a)$ 是 $P(x)$ 的因式（a 是根）。
+        这是「因式分解找根」的理论依据。
+      </div>
+
+      <h3>有理函数(rational function)与渐近线(asymptote)（HL）</h3>
+      <p>有理函数(rational function) = 多项式(polynomial) ÷ 多项式(polynomial)，如 $f(x)=\dfrac{x+1}{x-2}$。</p>
+      <ul>
+        <li><b>垂直(perpendicular)渐近线(asymptote)</b>：令分母 = 0 的 x（函数(function)在此爆掉）。</li>
+        <li><b>水平渐近线(asymptote)</b>：看 x→∞ 时分子分母最高次项的比。</li>
+      </ul>
+
+      <h3>用符号图解不等式（HL）</h3>
+      <div class="callout intuition">
+        <span class="label">直觉</span>
+        解 $\dfrac{x-1}{x+2}>0$ 这类分式不等式，不能贸然乘分母（符号会变）。正确做法：找「零点/无定义点」把数轴分段，逐段判断正负，再取正的那几段。
+      </div>
+
+      <div class="example">
+        <div class="ex-head">例题 2 — 符号图解不等式</div>
+        <div class="ex-body">
+          <div class="q">解 $\dfrac{x-1}{x+2}>0$。</div>
+          <details class="solution"><summary>显示分步解答</summary><div class="sol-body">
+            <ol class="steps">
+              <li><b>关键点</b>：分子 0 在 $x=1$；分母 0（无定义）在 $x=-2$。把数轴分成 $(-\infty,-2),(-2,1),(1,\infty)$。</li>
+              <li><b>逐段测符号</b>：取 x=-3 → (−)/(−)=+；x=0 → (−)/(+)=−；x=2 → (+)/(+)=+。</li>
+              <li><b>取正区间</b>：$(-∞,-2)\cup(1,∞)$。端点不取（−2 无定义，1 使式子=0 不满足&gt;0）。</li>
+            </ol>
+            <p><b>答</b>：$x<-2$ 或 $x>1$。</p>
+          </div></details>
+        </div>
+      </div>
+
+<!-- DEEP-SUPPLEMENT -->
+      <div class="callout">
+        <span class="label">推导 · 反函数(inverse function)为什么要求「一一对应」</span>
+        反函数(inverse function) $f^{-1}$ 是把 $y=f(x)$ 的「输出变回输入」。若同一个 $y$ 对应两个 $x$（即函数(function)不是一一对应），反推就不知回到哪个 $x$——所以定义域(domain)上必须单射(injective)才能有反函数(inverse function)。求法：把 $x,y$ 互换再解出 $y$。
+      </div>
+
+      <div class="callout">
+        <span class="label">推导 · 因式定理(factor theorem)从余数定理来</span>
+        用多项式(polynomial)除法：$f(x)=(x-a)Q(x)+R$，其中余数 $R$ 是常数。令 $x=a$ 得 $f(a)=R$。所以「$f(a)=0$ ⟺ 余数为 0 ⟺ $(x-a)$ 是因式」。这就是因式定理(factor theorem)，也是解高次方程、因式分解的核心工具。
+      </div>
+
+      <div class="example">
+        <div class="ex-head">例题 · 求反函数(inverse function)（带步骤）</div>
+        <div class="ex-body">
+          <div class="q">求 $f(x)=2x-3$ 的反函数(inverse function)，并说明定义域(domain)/值域(range)如何互换。</div>
+          <details class="solution"><summary>显示分步解答</summary><div class="sol-body">
+            <ol class="steps">
+              <li><b>写 $y=$</b>：$y=2x-3$。</li>
+              <li><b>互换 $x,y$</b>：$x=2y-3$。</li>
+              <li><b>解出 $y$</b>：$2y=x+3\Rightarrow y=\frac{x+3}{2}$。</li>
+              <li><b>定义域(domain)/值域(range)互换</b>：原函数(function)定义域(domain) $\mathbb{R}$、值域(range) $\mathbb{R}$；反函数(inverse function)定义域(domain) $\mathbb{R}$、值域(range) $\mathbb{R}$。</li>
+            </ol>
+            <p><b>答</b>：$f^{-1}(x)=\frac{x+3}{2}$。图像(graph)上 $f$ 与 $f^{-1}$ 关于 $y=x$ 对称。</p>
+          </div></details>
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="ex-head">例题 · 用因式定理(factor theorem)分解</div>
+        <div class="ex-body">
+          <div class="q">已知 $f(x)=x^3-2x^2-5x+6$ 且 $f(1)=0$，分解 $f(x)$。</div>
+          <details class="solution"><summary>显示分步解答</summary><div class="sol-body">
+            <ol class="steps">
+              <li><b>因式定理(factor theorem)</b>：$f(1)=0$ ⇒ $(x-1)$ 是因式。</li>
+              <li><b>多项式(polynomial)除法/综合除法</b>：把 $f(x)\div(x-1)$ 得 $x^2-x-6$。</li>
+              <li><b>继续分解</b>：$x^2-x-6=(x-3)(x+2)$。</li>
+            </ol>
+            <p><b>答</b>：$f(x)=(x-1)(x-3)(x+2)$。根为 $1,3,-2$。</p>
+          </div></details>
+        </div>
+      </div>
+
+      <div class="callout apply">
+        <span class="label">应用</span>
+        函数(function)是建模的通用语言：把「投入」映射成「产出」。例如利润 $P(x)=R(x)-C(x)$（收入(function)减成本）、人口增长 $P(t)=P_0e^{kt}$。IB 常考「先根据题意写函数(function)，再求最值/反函数(inverse function)」的综合题。
+      </div>
+
+      <div class="callout exam">
+        <span class="label">考察点</span>
+        <ul>
+          <li>定义域(domain)/值域(range)：尤其根号内 $\ge0$、分母 $\neq0$、对数(logarithm)真数 $>0$。</li>
+          <li>图像(graph)变换(transformation)：平移看「$x-a$ 右移、$+k$ 上移」；伸缩/反射看清作用在哪个变量。</li>
+          <li>反函数(inverse function)：先判是否一一对应；定义域(domain)/值域(range)互换。</li>
+          <li>HL：因式定理(factor theorem)/余数定理(remainder theorem)、奇偶(even/odd)函数、渐近线(asymptote)与符号图。</li>
+        </ul>
+      </div>
+
+      <div class="callout warn">
+        <span class="label">易错点</span>
+        <ul>
+          <li>变换顺序：$f(2x-3)$ 看成 $f(2(x-1.5))$，先横缩为 1/2 再右移 1.5，顺序反了会得到错的位置。</li>
+          <li>求反函数(inverse function)后，新定义域(domain) = 原函数(function)值域(range)，常忘记限制。</li>
+          <li>竖直渐近线(asymptote)来自分母为零；水平渐近线(asymptote)看 $x\to\pm\infty$ 的极限(limit)。</li>
+        </ul>
+      </div>
+
+      <div class="pager">
+        <a href="na.html"><span class="dir">← 上一站</span>① 数与代数</a>
+        <a class="next" href="gt.html"><span class="dir">下一站 →</span>③ 几何与三角(trigonometric)（2D）</a>
+      </div>
+
+      <footer class="foot">函数(function) · IBDP 数学 AA HL Topic 2（SL+HL）。图像(graph)语言是微积分(calculus)的前置。</footer>
+    </div>
+  </div>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>

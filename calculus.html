@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>微积分(calculus)（深度）· IB 数学 AA HL</title>
+<link rel="stylesheet" href="css/style.css">
+<script>
+  window.MathJax = { tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] } };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">IB 数学 · AA HL 学习站<small>零基础起步 · 一步步讲清楚</small></div>
+    <nav>
+      <div class="group-title">开始</div>
+      <a href="index.html">🏠 总览与学习路线</a>
+      <div class="group-title">五大主题</div>
+      <a href="na.html">① 数与代数</a>
+      <a href="functions.html">② 函数(function)</a>
+      <a href="gt.html">③ 几何与三角(trigonometric)（2D）</a>
+      <a href="vectors.html">③ 向量(vector)（3D 深度）<span class="tag">重点</span></a>
+      <a href="sp.html">④ 统计与概率(probability)</a>
+      <a href="calculus.html">⑤ 微积分(calculus)（深度）<span class="tag">重点</span></a>
+      <div class="group-title">本页目录</div>
+      <a href="#why">1. 微积分(calculus)在解决什么</a>
+      <a href="#limit">2. 极限(limit)</a>
+      <a href="#deriv">3. 导数(derivative)（从定义）</a>
+      <a href="#rules">4. 求导法则</a>
+      <a href="#max">5. 最值(extrema)与优化(optimization)</a>
+      <a href="#int">6. 积分(integral)</a>
+      <a href="#tech">7. 积分(integral)技巧</a>
+      <a href="#de">8. 微分方程(differential equation)</a>
+      <a href="#mac">9. 麦克劳林(Maclaurin series)</a>
+    </nav>
+  </aside>
+  <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+  <div class="main">
+    <div class="topbar">
+      <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+      <strong>微积分(calculus)（深度）</strong>
+    </div>
+
+    <div class="content">
+      <div class="breadcrumb"><a href="index.html">首页</a> / ⑤ 微积分(calculus)</div>
+      <h1>微积分 Calculus — 深度讲解</h1>
+      <p class="subtitle">Topic 5（AA 的灵魂）。我们用「先懂画面、再上公式」的方式，把导数(derivative)和积分(integral)讲到你能自己推导。</p>
+
+      <div class="callout">
+        <span class="label">本页目标</span>
+        学完你能：用第一原理求简单导数(derivative)；熟练用链式法则(chain rule)等求导；用导数(derivative)找最大/最小值；用积分(integral)求面积(area)；解可分离微分方程(differential equation)；写出麦克劳林(Maclaurin series)展开(expansion)。
+      </div>
+
+      <h2 id="why">1. 微积分(calculus)到底在解决什么</h2>
+      <div class="callout intuition">
+        <span class="label">两个核心问题</span>
+        <b>微分(differentiation)（求导）</b>回答：「某个量<strong>变化的快慢</strong>是多少？」——瞬时速度(velocity)、斜率(slope)、增长率。
+        <b>积分(integral)</b>回答：「把无数个微小变化<strong>累加起来</strong>总量是多少？」——走过的路程、曲线下的面积(area)、总质量。
+        两者互为逆运算，像「乘」与「除」。这条纽带叫<b>微积分(calculus)基本定理</b>。
+      </div>
+      <p>一句话记忆：<b>导数(derivative) = 看局部的变化率(rate of change)；积分(integral) = 把局部拼回整体。</b></p>
+
+      <h2 id="limit">2. 极限(limit)（导数(derivative)的地基）</h2>
+      <div class="callout intuition">
+        <span class="label">直觉</span>
+        「极限(limit)」是说：当 x 越来越靠近某个值 a（但<strong>不一定等于</strong> a）时，函数(function)值 f(x) 无限逼近哪个数。
+        就像你一步步走向墙，离墙越来越近却可以永远不撞上——我们关心的是「逼近的那个位置」。
+      </div>
+      <div class="eq">$\lim_{x\to a} f(x) = L$</div>
+      <p>读做「当 x 趋近 a，f(x) 的极限(limit)是 L」。关键：我们问的是<strong>趋势</strong>，不是 f(a) 的值（f(a) 甚至可以不存在）。</p>
+
+      <div class="example">
+        <div class="ex-head">例题 1 — 一个「代入会炸」的极限(limit)</div>
+        <div class="ex-body">
+          <div class="q">求 $\displaystyle\lim_{x\to 2}\frac{x^2-4}{x-2}$。直接把 x=2 代入会怎样？</div>
+          <details class="solution"><summary>显示分步解答</summary><div class="sol-body">
+            <ol class="steps">
+              <li><b>直接代入试试</b>：分子 $4-4=0$，分母 $2-2=0$ → 得到 $0/0$，无意义。说明不能硬代。</li>
+              <li><b>先化简</b>：分子是平方差(variance)，$x^2-4=(x-2)(x+2)$，所以原式 $=\dfrac{(x-2)(x+2)}{x-2}$。</li>
+              <li><b>约掉</b>（注意 x≠2 时才能约）：$=x+2$。</li>
+              <li><b>再取极限(limit)</b>：$\lim_{x\to2}(x+2)=4$。</li>
+            </ol>
+            <p><b>答</b>：极限(limit)是 4。函数(function)在 x=2 处原本「挖了个洞」，但洞旁边的趋势明确指向 4。</p>
+          </div></details>
+        </div>
+      </div>
+
+      <h2 id="deriv">3. 导数(derivative)：从第一原理（first principles）</h2>
+      <div class="callout intuition">
+        <span class="label">直觉：瞬时速度(velocity)</span>
+        平均速度(velocity)是「总路程 ÷ 总时间」。但你要的是<strong>某一瞬间</strong>的速度(velocity)（码表那一下的读数）。
+        办法：取一个极短的时间间隔 h，算这段时间的平均速度(velocity)，再让 h 缩到趋近于 0。极限(limit)就是瞬时速度(velocity)——这就是导数(derivative)。
+      </div>
+      <div class="eq">$f'(x)=\lim_{h\to 0}\frac{f(x+h)-f(x)}{h}$</div>
+      <p>读法：$\dfrac{f(x+h)-f(x)}{h}$ 是「过两点的割线斜率(slope)」（平均变化率(rate of change)）；让两点无限靠近（h→0），割线变成<strong>切线(tangent)</strong>，斜率(slope)就是导数(derivative)。</p>
+      <p>所以导数(derivative) $f'(x)$ 的两种等价理解：① 函数(function)在 x 处的<strong>瞬时变化率(rate of change)</strong>；② 图像(graph)在 x 处的<strong>切线(tangent)斜率(slope)</strong>。</p>
+
+      <div class="example">
+        <div class="ex-head">例题 2 — 用定义求 $f(x)=x^2$ 的导数(derivative)</div>
+        <div class="ex-body">
+          <div class="q">用第一原理证明 $(x^2)'=2x$。</div>
+          <details class="solution"><summary>显示分步解答</summary><div class="sol-body">
+            <ol class="steps">
+              <li><b>写出定义式</b>：$f'(x)=\lim_{h\to0}\dfrac{(x+h)^2-x^2}{h}$。</li>
+              <li><b>展开(expansion)分子</b>：$(x+h)^2=x^2+2xh+h^2$，所以分子 $=x^2+2xh+h^2-x^2=2xh+h^2$。</li>
+              <li><b>提 h</b>：$=h(2x+h)$。</li>
+              <li><b>约 h</b>：$\dfrac{h(2x+h)}{h}=2x+h$（h≠0）。</li>
+              <li><b>取极限 h→0</b>：$2x+h \to 2x$。</li>
+            </ol>
+            <p><b>答</b>：$f'(x)=2x$。于是 $x^2$ 在任意点 x 的切线(tangent)斜率(slope)就是 $2x$（比如 x=3 处斜率(slope) 6）。</p>
+          </div></details>
+        </div>
+      </div>
+
+      <h3>常用导数(derivative)公式（建立在上面的定义之上）</h3>
+      <table class="tbl">
+        <tr><th>函数(function) $f(x)$</th><th>导数(derivative) $f'(x)$</th><th>记忆</th></tr>
+        <tr><td>$x^n$</td><td>$n x^{n-1}$</td><td>幂次降 1，原幂次提到前面</td></tr>
+        <tr><td>$e^x$</td><td>$e^x$</td><td>自己导自己（唯一）</td></tr>
+        <tr><td>$\ln x$</td><td>$1/x$</td><td></td></tr>
+        <tr><td>$\sin x$</td><td>$\cos x$</td><td></td></tr>
+        <tr><td>$\cos x$</td><td>$-\sin x$</td><td>带负号</td></tr>
+        <tr><td>$\tan x$</td><td>$\sec^2 x$</td><td></td></tr>
+      </table>
+      <p>「第一原理」让你<strong>相信</strong>这些公式，考试时直接套，不必每次重推。</p>
+
+      <h2 id="rules">4. 求导法则（HL 核心技巧）</h2>
+
+      <h3>4.1 常数倍 + 加减</h3>
+      <div class="eq">$(cf)'=c f',\quad (f\pm g)'=f'\pm g'$</div>
+
+      <h3>4.2 链式法则(chain rule)（chain rule）— 最常用</h3>
+      <div class="callout intuition">
+        <span class="label">直觉</span>
+        复合函数(function)像「套娃」：$f(g(x))$。外层变化率(rate of change) × 内层变化率(rate of change)。好比「人民币随美元变，美元随时间变」→ 人民币随时间的变化 = 人民币对美元的变化 × 美元对时间的变化。
+      </div>
+      <div class="eq">$\frac{d}{dx}f(g(x)) = f'(g(x))\cdot g'(x)$</div>
+      <p>记号写法：$\dfrac{dy}{dx}=\dfrac{dy}{du}\cdot\dfrac{du}{dx}$（令 $u=g(x)$）。</p>
+
+      <div class="example">
+        <div class="ex-head">例题 3 — 链式法则(chain rule)</div>
+        <div class="ex-body">
+          <div class="q">求 $y=(3x+1)^5$ 的导数(derivative)。</div>
+          <details class="solution"><summary>显示分步解答</summary><div class="sol-body">
+            <ol class="steps">
+              <li><b>设内层</b>：令 $u=3x+1$，则 $y=u^5$。</li>
+              <li><b>分别求导</b>：$\dfrac{dy}{du}=5u^4$，$\dfrac{du}{dx}=3$。</li>
+              <li><b>相乘</b>：$\dfrac{dy}{dx}=5u^4\cdot 3=15u^4$。</li>
+              <li><b>换回 x</b>：$15(3x+1)^4$。</li>
+            </ol>
+            <p><b>答</b>：$y'=15(3x+1)^4$。</p>
+          </div></details>
+        </div>
+      </div>
+
+      <div class="callout apply">
+        <span class="label">应用 · 相关变化率(related rates)</span>
+        链式法则(chain rule)最常见的现实应用：两个量都随时间变，且互相有关。已知其中一个的<strong>变化率(rate of change)</strong>，求另一个的变化率(rate of change)。做法：先写出两量的关系式，两边对时间 $t$ 求导（自动套链式法则(chain rule)），再代入已知数。
+      </div>
+
+      <div class="example">
+        <div class="ex-head">例题 3.5 — 相关变化率(related rates)：膨胀中的气球</div>
+        <div class="ex-body">
+          <div class="q">气球体积(volume) $V=\frac{4}{3}\pi r^3$ 随半径 $r$ 增大。若某一时刻 $r=2$ 且 $\dfrac{dr}{dt}=0.1$，求此时的 $\dfrac{dV}{dt}$。</div>
+          <details class="solution"><summary>显示分步解答</summary><div class="sol-body">
+            <ol class="steps">
+              <li><b>对 t 求导</b>：$\dfrac{dV}{dt}=\dfrac{dV}{dr}\cdot\dfrac{dr}{dt}=4\pi r^2\cdot\dfrac{dr}{dt}$（这里 $\frac{dV}{dr}$ 就是外层对内层求导，正是链式法则(chain rule)）。</li>
+              <li><b>代入</b>：$r=2,\ \dfrac{dr}{dt}=0.1$ → $\dfrac{dV}{dt}=4\pi(2)^2(0.1)=4\pi\cdot4\cdot0.1=1.6\pi$。</li>
+            </ol>
+            <p><b>答</b>：体积(volume)以 $1.6\pi\approx5.03$ 单位/秒的速度(velocity)增大。关键：别忘乘 $\dfrac{dr}{dt}$（内层变化率(rate of change)），这是相关变化率(related rates)最易漏的一步。</p>
+          </div></details>
+        </div>
+      </div>
+
+      <h3>4.3 乘积法则(product rule)（product rule）</h3>
+      <div class="eq">$(fg)' = f'g + fg'$</div>
+      <p>记忆：「第一项导×第二项 + 第一项×第二项导」。</p>
+
+      <h3>4.4 商法则(quotient rule)（quotient rule）</h3>
+      <div class="eq">$\left(\frac{f}{g}\right)' = \frac{f'g - fg'}{g^2}$</div>
+      <p>记忆：「上导下不导 − 上不导下导，全除以下面平方」。符号别反。</p>
+
+      <div class="example">
+        <div class="ex-head">例题 4 — 乘积法则(product rule)</div>
+        <div class="ex-body">
+          <div class="q">求 $y=x^2\sin x$ 的导数(derivative)。</div>
+          <details class="solution"><summary>显示分步解答</summary><div class="sol-body">
+            <ol class="steps">
+              <li><b>认出乘积</b>：$f=x^2,\ g=\sin x$。</li>
+              <li><b>各自导数(derivative)</b>：$f'=2x,\ g'=\cos x$。</li>
+              <li><b>套公式</b>：$y'=2x\cdot\sin x + x^2\cdot\cos x$。</li>
+            </ol>
+            <p><b>答</b>：$y'=2x\sin x + x^2\cos x$。</p>
+          </div></details>
+        </div>
+      </div>
+
+      <div class="callout">
+        <span class="label">推导 · 乘积法则(product rule)从定义来</span>
+        设 $h(x)=f(x)g(x)$。用第一原理：$h'(x)=\lim_{h\to0}\dfrac{f(x+h)g(x+h)-f(x)g(x)}{h}$。
+        偷偷加减一项 $f(x+h)g(x)$：分子 $=f(x+h)g(x+h)-f(x+h)g(x)+f(x+h)g(x)-f(x)g(x)$
+        $=f(x+h)[g(x+h)-g(x)]+g(x)[f(x+h)-f(x)]$。除以 $h$ 取极限(limit)：
+        $h'(x)=f(x)g'(x)+g(x)f'(x)$，即 $(fg)'=f'g+fg'$。商法则(quotient rule)可由乘积法则(product rule)+链式法则(chain rule)推出（$\frac{f}{g}=f\cdot g^{-1}$）。
+      </div>
+
+      <div class="callout exam">
+        <span class="label">考察点</span>
+        求导法则的考官套路：
+        <ul>
+          <li>复合函数(function)必用链式法则(chain rule)，且<strong>别漏乘内导</strong>（最高频错误）。</li>
+          <li>乘积/商：先判断是「乘」还是「除」再选法则；商法则(quotient rule)分子顺序是「上导下 − 上不导下」，分母必须平方。</li>
+          <li>含 $\ln$、指数(exponent)、三角(trigonometric)混乘时，常「链式法则(chain rule)+乘积法则(product rule)」连用。</li>
+        </ul>
+      </div>
+
+      <h2 id="max">5. 二阶导数(second derivative)与最值(extrema)（优化(optimization)问题）</h2>
+      <div class="callout intuition">
+        <span class="label">直觉</span>
+        一阶导数(first derivative) $f'$ 是「速度(velocity)」；二阶导数(second derivative) $f''$ 是「加速度(acceleration)」（速度(velocity)的变化率(rate of change)）。
+        函数(function)图像(graph)「向上凹」时 $f''>0$，「向下凹」时 $f''<0$。
+        要找最大/最小点：先让 $f'(x)=0$（斜率(slope)为 0，山顶或谷底），再用 $f''$ 判断是峰还是谷。
+      </div>
+      <div class="eq">$f''(x) = \frac{d}{dx}\big(f'(x)\big)$</div>
+      <table class="tbl">
+        <tr><th>条件</th><th>结论</th></tr>
+        <tr><td>$f'(x)=0$ 且 $f''(x)>0$</td><td>局部<strong>最小</strong>（谷底）</td></tr>
+        <tr><td>$f'(x)=0$ 且 $f''(x)<0$</td><td>局部<strong>最大</strong>（山顶）</td></tr>
+        <tr><td>$f'(x)=0$ 且 $f''(x)=0$</td><td>可能是拐点，需另判</td></tr>
+      </table>
+
+      <div class="example">
+        <div class="ex-head">例题 5 — 求最大面积(area)（经典优化(optimization)）</div>
+        <div class="ex-body">
+          <div class="q">用 40 m 篱笆围一个矩形菜地（靠墙，只围三边），怎样使面积(area)最大？</div>
+          <details class="solution"><summary>显示分步解答</summary><div class="sol-body">
+            <ol class="steps">
+              <li><b>设变量</b>：设垂直(perpendicular)墙的两边各长 $x$，平行(parallel)墙的边为 $40-2x$（因为 $2x+\text{底边}=40$）。</li>
+              <li><b>写面积(area)函数(function)</b>：$A(x)=x(40-2x)=40x-2x^2$。</li>
+              <li><b>一阶导置 0</b>：$A'(x)=40-4x=0 \Rightarrow x=10$。</li>
+              <li><b>二阶导判断</b>：$A''(x)=-4<0$ → 是最大值。</li>
+              <li><b>算最大面积(area)</b>：底边 $=40-20=20$，面积(area) $=10\times20=200\ \text{m}^2$。</li>
+            </ol>
+            <p><b>答</b>：两边各 10 m、底边 20 m 时面积(area)最大，为 200 m²。</p>
+          </div></details>
+        </div>
+      </div>
+
+      <h2 id="int">6. 积分(integral)：导数(derivative)的逆运算</h2>
+      <div class="callout intuition">
+        <span class="label">直觉</span>
+        如果导数(derivative)问「速度(velocity)是多少」，积分(integral)问「按这个速度(velocity)走了多远」。已知斜率(slope)反推原函数(antiderivative)，就叫<strong>不定积分(indefinite integral)</strong>；把曲线下的面积(area)一片片加起来，就叫<strong>定积分(definite integral)</strong>。
+      </div>
+      <h3>不定积分(indefinite integral)（反求导）</h3>
+      <div class="eq">$\int x^n\,dx = \frac{x^{n+1}}{n+1} + C \quad (n\neq -1)$</div>
+      <p><b>千万别漏 C（常数）</b>：因为常数的导数(derivative)是 0，反推时「丢掉的常数」必须补回。$\int$ 是拉长的 S，代表「求和(summation)」。</p>
+
+      <h3>定积分(definite integral) = 面积(area)（微积分(calculus)基本定理）</h3>
+      <div class="eq">$\int_a^b f(x)\,dx = F(b)-F(a),\quad\text{其中 }F'=f$</div>
+      <p>读做「从 a 到 b，f(x) 下的面积(area) = 原函数(antiderivative)在上限的值 − 下限的值」。这就是把「无限小面积(area)条」累加的严格结果。</p>
+
+      <div class="example">
+        <div class="ex-head">例题 6 — 用定积分(definite integral)求面积(area)</div>
+        <div class="ex-body">
+          <div class="q">求曲线 $y=x^2$ 与 x 轴在 $x=0$ 到 $x=3$ 之间的面积(area)。</div>
+          <details class="solution"><summary>显示分步解答</summary><div class="sol-body">
+            <ol class="steps">
+              <li><b>列方程</b>：面积(area) $=\int_0^3 x^2\,dx$。</li>
+              <li><b>反求导</b>：$\int x^2 dx = \frac{x^3}{3}$（先不管 C，定积分(definite integral)会消掉）。</li>
+              <li><b>代入上下限</b>：$\left[\frac{x^3}{3}\right]_0^3 = \frac{27}{3} - 0 = 9$。</li>
+            </ol>
+            <p><b>答</b>：面积(area) = 9 平方单位。</p>
+          </div></details>
+        </div>
+      </div>
+
+      <div class="callout tip">
+        <span class="label">面积(area)在 x 轴下方</span>
+        若曲线在 x 轴下方，定积分(definite integral)算出来是<strong>负数</strong>。求「实际总面积(area)」时要分段取绝对值，或分别处理正负区间。
+      </div>
+
+      <div class="callout exam">
+        <span class="label">考察点</span>
+        积分(integral)是卷面分水岭。考官盯这些：
+        <ul>
+          <li>不定积分(indefinite integral)<strong>必 + C</strong>（忘写直接扣分）。</li>
+          <li>定积分(definite integral)求面积(area)：曲线在 x 轴下方得负，求「总面积(area)」必须分段取绝对值。</li>
+          <li>积分(integral)技巧选择：看见「函数(function)套函数(function)且外层≈内层导数(derivative)」→ 换元；看见「多项式(polynomial)×$e^x$/$\ln x$/$\sin x$」→ 分部。</li>
+        </ul>
+      </div>
+
+      <h2 id="tech">7. 积分(integral)技巧（HL）</h2>
+
+      <h3>7.1 换元积分(integration by substitution)法（substitution）</h3>
+      <div class="callout intuition">
+        <span class="label">直觉</span>
+        链式法则(chain rule)的反面。看到「函数(function)套函数(function)」且外层正好是内层的导数(derivative)时，令 $u=$ 内层，把 dx 换成 du，积分(integral)变简单，最后换回 x。
+      </div>
+      <div class="eq">$\int f(g(x))\,g'(x)\,dx \xrightarrow{u=g(x)} \int f(u)\,du$</div>
+
+      <div class="example">
+        <div class="ex-head">例题 7 — 换元积分(integration by substitution)</div>
+        <div class="ex-body">
+          <div class="q">求 $\displaystyle\int (2x+3)^4\,dx$。</div>
+          <details class="solution"><summary>显示分步解答</summary><div class="sol-body">
+            <ol class="steps">
+              <li><b>令 $u=2x+3$</b>，则 $du=2\,dx$，即 $dx=du/2$。</li>
+              <li><b>替换</b>：$\int u^4\cdot \frac{du}{2} = \frac12\int u^4 du$。</li>
+              <li><b>积分(integral)</b>：$\frac12\cdot\frac{u^5}{5}=\frac{u^5}{10}$。</li>
+              <li><b>换回 x</b>：$\frac{(2x+3)^5}{10}+C$。</li>
+            </ol>
+            <p><b>答</b>：$\dfrac{(2x+3)^5}{10}+C$。（验证：对它求导会回到原式 ✓）</p>
+          </div></details>
+        </div>
+      </div>
+
+      <h3>7.2 分部积分(integration by parts)法（integration by parts）</h3>
+      <div class="callout intuition">
+        <span class="label">直觉</span>
+        乘积法则(product rule)的反面。用于「多项式(polynomial) × 指数(exponent)/对数(logarithm)/三角(trigonometric)」这类 integrand。口诀：<b>「逆乘 = 先乘后减再逆乘」</b>。
+      </div>
+      <div class="eq">$\int u\,dv = uv - \int v\,du$</div>
+      <p>选 $u$ 的优先级（LIATE）：对数(logarithm) > 反三角(trigonometric) > 代数(多项式(polynomial)) > 三角(trigonometric) > 指数(exponent)。</p>
+
+      <div class="example">
+        <div class="ex-head">例题 8 — 分部积分(integration by parts)</div>
+        <div class="ex-body">
+          <div class="q">求 $\displaystyle\int x e^x\,dx$。</div>
+          <details class="solution"><summary>显示分步解答</summary><div class="sol-body">
+            <ol class="steps">
+              <li><b>选 $u=x,\ dv=e^x dx$</b>（多项式(polynomial)优先当 u）。则 $du=dx,\ v=e^x$。</li>
+              <li><b>套公式</b>：$\int x e^x dx = x e^x - \int e^x dx$。</li>
+              <li><b>算剩下这项</b>：$=xe^x - e^x + C$。</li>
+              <li><b>提取公因式</b>：$=e^x(x-1)+C$。</li>
+            </ol>
+            <p><b>答</b>：$e^x(x-1)+C$。</p>
+          </div></details>
+        </div>
+      </div>
+
+      <h2 id="de">8. 微分方程(differential equation)（HL 重点）</h2>
+      <div class="callout intuition">
+        <span class="label">直觉</span>
+        微分方程(differential equation) = 「含未知函数(function)导数(derivative)的方程」。它描述「变化规律」：比如「人口增长速度(velocity)和当前人口成正比」。
+        HL 最常考<strong>可分离变量</strong>型：把含 y 的放一边、含 x 的放另一边，各自积分(integral)。
+      </div>
+      <div class="eq">$\frac{dy}{dx} = f(x)g(y) \ \Longrightarrow\ \int \frac{1}{g(y)}\,dy = \int f(x)\,dx$</div>
+
+      <div class="example">
+        <div class="ex-head">例题 9 — 解可分离微分方程(differential equation)</div>
+        <div class="ex-body">
+          <div class="q">解 $\dfrac{dy}{dx}=2xy$，且 $y(0)=3$（初始条件）。</div>
+          <details class="solution"><summary>显示分步解答</summary><div class="sol-body">
+            <ol class="steps">
+              <li><b>分离变量</b>：两边除以 y、乘以 dx：$\dfrac{1}{y}dy = 2x\,dx$。</li>
+              <li><b>两边积分(integral)</b>：$\int\frac{1}{y}dy = \int 2x\,dx \Rightarrow \ln|y| = x^2 + C$。</li>
+              <li><b>解出 y</b>：$|y|=e^{x^2+C}=e^C e^{x^2}$，令 $A=e^C>0$，得 $y=A e^{x^2}$（A 可正可负，吸收符号）。</li>
+              <li><b>用初值定常数</b>：$x=0$ 时 $y=3$ → $3=A e^0=A$，故 $A=3$。</li>
+            </ol>
+            <p><b>答</b>：$y=3e^{x^2}$。这就是满足该变化律且过 (0,3) 的具体函数(function)。</p>
+          </div></details>
+        </div>
+      </div>
+
+      <div class="callout apply">
+        <span class="label">应用 · 微分方程(differential equation)建模</span>
+        微分方程(differential equation)把「变化规律」写成方程，HL 常考两类现实模型：① <b>指数(exponent)增长/衰减</b>（如人口、放射性衰变、存款利息）：$\dfrac{dP}{dt}=kP\Rightarrow P=P_0e^{kt}$；② <b>牛顿冷却定律</b>：物体与环境的温差随时间指数(exponent)衰减。
+      </div>
+
+      <div class="example">
+        <div class="ex-head">例题 9.5 — 微分方程(differential equation)应用：冷却</div>
+        <div class="ex-body">
+          <div class="q">一杯 $90^\circ C$ 的咖啡放在 $20^\circ C$ 的房间里，满足 $\dfrac{dT}{dt}=-0.1(T-20)$。求 $t$ 分钟后温度 $T(t)$。（提示：令 $U=T-20$）</div>
+          <details class="solution"><summary>显示分步解答</summary><div class="sol-body">
+            <ol class="steps">
+              <li><b>换元简化</b>：令 $U=T-20$，则 $\dfrac{dU}{dt}=\dfrac{dT}{dt}=-0.1U$。</li>
+              <li><b>分离变量</b>：$\dfrac{1}{U}dU=-0.1\,dt \Rightarrow \ln|U|=-0.1t+C$。</li>
+              <li><b>解出 U</b>：$U=Ae^{-0.1t}$（$A=e^C$）。</li>
+              <li><b>换回 T</b>：$T=20+Ae^{-0.1t}$。</li>
+              <li><b>用初值</b>：$t=0$ 时 $T=90\Rightarrow 90=20+A\Rightarrow A=70$。</li>
+            </ol>
+            <p><b>答</b>：$T(t)=20+70e^{-0.1t}$。可见温度(velocity)越来越逼近室温 20°C——这就是「温差指数(exponent)衰减」。</p>
+          </div></details>
+        </div>
+      </div>
+
+      <div class="callout exam">
+        <span class="label">考察点</span>
+        微分方程(differential equation)必考「分离变量 + 用初始条件定常数」。陷阱：① 漏写常数 $C$ 或忘了用初值；② 解出来 $y=Ae^{kt}$ 时，A 的符号由初值决定，别默认正数；③ 二阶方程要积分(integral)两次、用两个条件。
+      </div>
+
+      <h3>二阶微分方程(differential equation)（HL 拓展）</h3>
+      <p>形如 $\dfrac{d^2y}{dx^2}=f(x)$：直接积分(integral)两次，每次产生一个常数，用两个条件确定。</p>
+      <div class="eq">$\frac{d^2y}{dx^2}=6x \ \Rightarrow\ \frac{dy}{dx}=3x^2+C_1 \ \Rightarrow\ y=x^3+C_1x+C_2$</div>
+
+      <h2 id="mac">9. 麦克劳林(Maclaurin series)展开(expansion)（Maclaurin series，HL）</h2>
+      <div class="callout intuition">
+        <span class="label">直觉</span>
+        有些函数(function)（如 $e^x, \sin x$）不好直接算。麦克劳林(Maclaurin series)用「在 x=0 附近的多项式(polynomial)」去<strong>逼近</strong>它：
+        用函数(function)值、一阶导、二阶导……一层层拼出一个多项式(polynomial)，阶数越高越准。堪称「用算术代替函数(function)」。
+      </div>
+      <div class="eq">$f(x)=f(0)+f'(0)x+\frac{f''(0)}{2!}x^2+\frac{f'''(0)}{3!}x^3+\cdots$</div>
+      <p>记住几个常考展开(expansion)（x 很小时直接代）：</p>
+      <div class="eq">$e^x \approx 1+x+\frac{x^2}{2}+\frac{x^3}{6},\quad \sin x \approx x-\frac{x^3}{6},\quad \cos x \approx 1-\frac{x^2}{2},\quad \ln(1+x)\approx x-\frac{x^2}{2}$</div>
+
+      <div class="example">
+        <div class="ex-head">例题 10 — 展开(expansion) $e^x$ 到 $x^3$</div>
+        <div class="ex-body">
+          <div class="q">写出 $e^x$ 在 x=0 处的麦克劳林(Maclaurin series)展开(expansion)，到三次项。</div>
+          <details class="solution"><summary>显示分步解答</summary><div class="sol-body">
+            <ol class="steps">
+              <li><b>各阶导在 0 的值</b>：因 $(e^x)^{(n)}=e^x$，所以 $f(0)=f'(0)=f''(0)=f'''(0)=1$。</li>
+              <li><b>代入公式</b>：$e^x = 1 + 1\cdot x + \frac{1}{2!}x^2 + \frac{1}{3!}x^3 + \cdots$。</li>
+              <li><b>化简阶乘(factorial)</b>：$=1+x+\frac{x^2}{2}+\frac{x^3}{6}+\cdots$。</li>
+            </ol>
+            <p><b>答</b>：$e^x \approx 1+x+\dfrac{x^2}{2}+\dfrac{x^3}{6}$（取前四项）。</p>
+          </div></details>
+        </div>
+      </div>
+
+      <div class="callout apply">
+        <span class="label">应用 · 用麦克劳林(Maclaurin series)做近似计算</span>
+        麦克劳林(Maclaurin series)的真正用途：当 $x$ 很小，用前几项多项式(polynomial)代替复杂函数(function)估算值。例如 $\sqrt{e}=e^{0.5}$ 不易算，但 $e^{0.5}\approx1+0.5+0.5^2/2+0.5^3/6$。
+      </div>
+
+      <div class="example">
+        <div class="ex-head">例题 10.5 — 用麦克劳林(Maclaurin series)近似 $\cos 0.2$</div>
+        <div class="ex-body">
+          <div class="q">用 $\cos x\approx 1-\dfrac{x^2}{2}+\dfrac{x^4}{24}$ 估算 $\cos 0.2$，保留 4 位小数。</div>
+          <details class="solution"><summary>显示分步解答</summary><div class="sol-body">
+            <ol class="steps">
+              <li><b>代入 $x=0.2$</b>：$\cos 0.2\approx 1-\dfrac{0.04}{2}+\dfrac{0.0016}{24}=1-0.02+0.0000667$。</li>
+              <li><b>计算</b>：$=0.9800667$。</li>
+            </ol>
+            <p><b>答</b>：$\cos 0.2\approx0.9801$（真实值约 0.98007，前三项已非常准）。说明：x 越小，少取几项也够准。</p>
+          </div></details>
+        </div>
+      </div>
+
+      <div class="callout exam">
+        <span class="label">考察点</span>
+        麦克劳林(Maclaurin series)常考：① 直接展开(expansion)到指定阶（套公式算各阶导在 0 的值）；② 给一个函数(function)让你写前几项再代入小 x 估算；③ 用展开(expansion)证不等式或求极限(limit)（如 $\lim_{x\to0}\frac{\sin x-x}{x^3}$）。
+      </div>
+
+      <h3>附：运动学(kinematics)（微积分(calculus)的经典应用）</h3>
+      <div class="callout tip">
+        <span class="label">位移(displacement) / 速度(velocity) / 加速度(acceleration)</span>
+        设位移(displacement) $s(t)$：速度(velocity) $v=s'$（位移(displacement)对时间求导）；加速度(acceleration) $a=v'=s''$。
+        反过来，已知加速度(acceleration)积分(integral)得速度(velocity)，再积分(integral)得位移(displacement)——这就是微分方程(differential equation)的物理版。
+      </div>
+
+      <div class="callout warn">
+        <span class="label">HL 微积分(calculus)易错</span>
+        <ul>
+          <li>链式法则(chain rule)别漏乘「内导」。</li>
+          <li>商法则(quotient rule)分子是「上导下 − 上导下」，顺序别反、别漏平方。</li>
+          <li>不定积分(indefinite integral)永远 + C。</li>
+          <li>定积分(definite integral)算面积(area)，曲线在 x 轴下方得负值——求总面积(area)要分段。</li>
+          <li>解方程别忘用初始条件定常数。</li>
+        </ul>
+      </div>
+
+      <div class="pager">
+        <a href="sp.html"><span class="dir">← 上一站</span>④ 统计与概率(probability)</a>
+        <a class="next" href="index.html"><span class="dir">回到 →</span>🏠 总览</a>
+      </div>
+
+      <footer class="foot">微积分(calculus)深度讲解 · IBDP 数学 AA HL Topic 5（HL）。重点在「为什么」，公式附后。</footer>
+    </div>
+  </div>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>

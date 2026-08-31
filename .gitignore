@@ -1,0 +1,6 @@
+# WorkBuddy project memory (private, do not publish)
+.workbuddy/
+
+# Python caches
+__pycache__/
+*.pyc
